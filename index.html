@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เช็คชื่อและเก็บคะแนนหน้าชั้นเรียน</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #d5dde7;
+      --border-strong: #b6c2d2;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-hover: #166534;
+      --success-soft: #f0fdf4;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius: 10px;
+      --radius-sm: 7px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Leelawadee UI", "Tahoma", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .topbar-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .autosave-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-rapid {
+      border-top: 4px solid var(--primary);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Form Controls */
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    input[type="number"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
+    }
+
+    input.input-warning {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+    }
+
+    input.input-warning:focus {
+      border-color: var(--warn-border);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+    }
+
+    input.input-error {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    input.input-error:focus {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);
+    }
+
+    /* Buttons */
+    button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      min-height: 44px;
+      padding: 8px 14px;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    button:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--success-hover);
+      border-color: var(--success-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e9eef5;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn-danger-outline {
+      background: #ffffff;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 5px 11px;
+      font-size: 0.875rem;
+    }
+
+    /* Session Header Grid */
+    .session-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .col-room { grid-column: span 3; }
+    .col-date { grid-column: span 3; }
+    .col-period { grid-column: span 2; }
+    .col-time { grid-column: span 4; }
+
+    .time-input-row {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .time-input-row input {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .btn-now {
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    /* Roster Bar */
+    .roster-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .roster-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .roster-info.has-roster {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .roster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Rapid-Fire Nickname + Score 1-5 Zone */
+    .name-autocomplete-wrap {
+      position: relative;
+    }
+
+    .rapid-label {
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .rapid-input {
+      min-height: 54px !important;
+      font-size: 1.35rem !important;
+      font-weight: 700;
+      padding: 10px 14px !important;
+    }
+
+    .suggestions-list {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      margin: 0;
+      padding: 4px 0;
+      list-style: none;
+      background: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      box-shadow: 0 6px 18px rgba(17, 24, 39, 0.14);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 1rem;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover,
+    .suggestion-item.is-active {
+      background: var(--primary-soft);
+    }
+
+    .suggestion-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .suggestion-primary {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .suggestion-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .suggestion-pct {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #dbeafe;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-buttons-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 12px 0 6px;
+    }
+
+    .score-buttons-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .btn-score-quick {
+      min-height: 58px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--primary);
+      color: #ffffff;
+      border: 1.5px solid var(--primary);
+      border-radius: var(--radius-sm);
+      padding: 8px 4px;
+    }
+
+    .btn-score-quick:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-score-quick:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.3);
+    }
+
+    .rapid-messages {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-box {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .msg-warn {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .msg-error {
+      background: var(--danger-soft);
+      border: 1.5px solid var(--danger);
+      color: var(--danger-hover);
+    }
+
+    .matched-student-hint {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+    }
+
+    .msg-status {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      min-height: 1.35em;
+    }
+
+    .msg-status.is-saved {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Summary Bar */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-sub {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Missing Students Panel */
+    .missing-panel {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .missing-header {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .missing-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .missing-complete {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .missing-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .missing-chip {
+      min-height: 34px;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fdba74;
+      border-radius: 6px;
+    }
+
+    .missing-chip:hover {
+      background: #ffedd5;
+      border-color: #ea580c;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+      background: #ffffff;
+    }
+
+    thead th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e7ecf2;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .col-num,
+    .col-score,
+    .col-saved {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .cell-fullname {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .cell-score {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .cell-actions {
+      white-space: nowrap;
+    }
+
+    .action-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .empty-row td {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+    }
+
+    .count-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Native Dialog */
+    dialog {
+      width: min(440px, calc(100vw - 24px));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 0;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    dialog::backdrop {
+      background: rgba(17, 24, 39, 0.45);
+    }
+
+    .dialog-body {
+      padding: 18px 18px 14px;
+    }
+
+    .dialog-title {
+      margin: 0 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+    }
+
+    .dialog-text {
+      margin: 0 0 12px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .dialog-fields {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .dialog-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .dialog-checkbox input {
+      width: 18px;
+      height: 18px;
+      margin: 2px 0 0;
+      flex-shrink: 0;
+    }
+
+    .dialog-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 12px 18px 16px;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      border-bottom-left-radius: var(--radius);
+      border-bottom-right-radius: var(--radius);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 768px) {
+      .col-room { grid-column: span 6; }
+      .col-date { grid-column: span 6; }
+      .col-period { grid-column: span 5; }
+      .col-time { grid-column: span 7; }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        padding: 10px 10px 32px;
+      }
+
+      .card {
+        padding: 12px;
+      }
+
+      .app-title {
+        font-size: 1.18rem;
+      }
+
+      .col-room,
+      .col-date,
+      .col-period,
+      .col-time {
+        grid-column: span 12;
+      }
+
+      .rapid-input {
+        min-height: 50px !important;
+        font-size: 1.2rem !important;
+      }
+
+      .btn-score-quick {
+        min-height: 54px;
+        font-size: 1.35rem;
+      }
+
+      thead th,
+      tbody td {
+        padding: 8px 8px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-title-group">
+        <h1 class="app-title">เช็คชื่อและเก็บคะแนนหน้าชั้นเรียน</h1>
+        <span class="autosave-note" id="autosave-status">บันทึกอัตโนมัติในเครื่อง (Offline)</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-export-csv" class="btn-success" disabled>Export CSV</button>
+      </div>
+    </header>
+
+    <!-- 1. Session Header -->
+    <section class="card" aria-label="ข้อมูลคาบเรียน">
+      <div class="section-header">
+        <h2 class="section-title">ข้อมูลคาบเรียน</h2>
+      </div>
+      <div class="session-grid">
+        <div class="col-room">
+          <label for="input-classroom">ห้องเรียน</label>
+          <input type="text" id="input-classroom" list="classroom-datalist" placeholder="เช่น ม.1/1, ม.5/6" autocomplete="on">
+          <datalist id="classroom-datalist"></datalist>
+        </div>
+
+        <div class="col-date">
+          <label for="input-date">วันที่</label>
+          <input type="date" id="input-date">
+        </div>
+
+        <div class="col-period">
+          <label for="input-period">คาบเรียน</label>
+          <input type="text" id="input-period" placeholder="เช่น คาบ 1">
+        </div>
+
+        <div class="col-time">
+          <label for="input-class-time">เวลาเรียน</label>
+          <div class="time-input-row">
+            <input type="text" id="input-class-time" placeholder="เช่น 08:30 - 09:20">
+            <button type="button" id="btn-current-time" class="btn-secondary btn-now">เวลาปัจจุบัน</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="roster-bar">
+        <div class="roster-info" id="roster-info">ยังไม่มีรายชื่อนักเรียน (นำเข้า CSV เพื่อเดาชื่อเล่นอัตโนมัติ)</div>
+        <div class="roster-actions">
+          <input type="file" id="input-roster-file" accept=".csv,.txt,text/csv" class="hidden">
+          <button type="button" id="btn-import-roster" class="btn-secondary btn-sm">นำเข้า CSV รายชื่อ</button>
+          <button type="button" id="btn-clear-roster" class="btn-danger-outline btn-sm hidden">ล้างรายชื่อ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Rapid-Fire Nickname + Score 1-5 Zone -->
+    <section class="card card-rapid" aria-label="พิมพ์ชื่อเล่นและกดคะแนน">
+      <div class="name-autocomplete-wrap">
+        <label for="input-nickname" class="rapid-label">ชื่อเล่นนักเรียน</label>
+        <input
+          type="text"
+          id="input-nickname"
+          class="rapid-input"
+          enterkeyhint="done"
+          autocomplete="off"
+          placeholder="พิมพ์ชื่อเล่น (สะกดผิดเล็กน้อยก็เดาได้)..."
+        >
+        <ul id="name-suggestions" class="suggestions-list hidden" role="listbox" aria-label="รายชื่อที่ใกล้เคียง"></ul>
+      </div>
+
+      <div class="score-buttons-label">กดคะแนนเพื่อบันทึกทันที (หรือกดเลข 1–5 บนคีย์บอร์ดหลังเลือกชื่อ)</div>
+      <div class="score-buttons-grid" id="score-buttons-grid">
+        <button type="button" class="btn-score-quick" data-score="1">1</button>
+        <button type="button" class="btn-score-quick" data-score="2">2</button>
+        <button type="button" class="btn-score-quick" data-score="3">3</button>
+        <button type="button" class="btn-score-quick" data-score="4">4</button>
+        <button type="button" class="btn-score-quick" data-score="5">5</button>
+      </div>
+
+      <div class="rapid-messages">
+        <div id="matched-student-hint" class="matched-student-hint hidden" role="status" aria-live="polite"></div>
+        <div id="duplicate-warning" class="msg-box msg-warn hidden" role="status" aria-live="polite"></div>
+        <div id="rapid-error" class="msg-box msg-error hidden" role="alert"></div>
+        <div id="rapid-status" class="msg-status">พิมพ์ชื่อเล่น แล้วกดปุ่มคะแนน 1–5 ด้านบนเพื่อบันทึกทันที</div>
+      </div>
+    </section>
+
+    <!-- 3. Summary Bar -->
+    <section class="card" aria-label="สรุปผลคะแนน">
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label">เช็คชื่อแล้ว</div>
+          <div class="stat-value" id="stat-count">0 <span class="stat-sub">คน</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">คะแนนเฉลี่ย</div>
+          <div class="stat-value" id="stat-avg">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">คะแนนสูงสุด</div>
+          <div class="stat-value" id="stat-max">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">คะแนนต่ำสุด</div>
+          <div class="stat-value" id="stat-min">-</div>
+        </div>
+      </div>
+
+      <div class="missing-panel" id="missing-panel">
+        <div class="missing-hint" id="missing-hint">นำเข้าไฟล์ CSV รายชื่อด้านบน เพื่อแสดงรายชื่อนักเรียนที่ยังไม่มีคะแนน</div>
+        <div id="missing-content" class="hidden">
+          <div class="missing-header" id="missing-header"></div>
+          <div id="missing-complete" class="missing-complete hidden">เช็คชื่อและบันทึกครบทุกคนแล้ว</div>
+          <div id="missing-list" class="missing-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Records Table -->
+    <section class="card" aria-label="รายการบันทึกคะแนน">
+      <div class="section-header">
+        <h2 class="section-title">
+          รายการที่บันทึกแล้ว (ล่าสุดอยู่บนสุด)<span class="count-badge" id="table-count-badge">0</span>
+        </h2>
+        <button type="button" id="btn-clear-all" class="btn-danger-outline btn-sm">ล้างข้อมูลคาบนี้ทั้งหมด</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ลำดับ</th>
+              <th>ชื่อเล่น</th>
+              <th>คะแนน</th>
+              <th>เวลาที่บันทึก</th>
+              <th>จัดการ</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody">
+            <tr class="empty-row">
+              <td colspan="5">ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ด้านบนเพื่อเริ่มบันทึก</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Edit Record Dialog -->
+  <dialog id="dialog-edit" aria-labelledby="dialog-edit-title">
+    <form method="dialog" id="form-edit" novalidate>
+      <div class="dialog-body">
+        <h3 class="dialog-title" id="dialog-edit-title">แก้ไขข้อมูลคะแนน</h3>
+        <div class="dialog-fields">
+          <div>
+            <label for="edit-name">ชื่อเล่น</label>
+            <input type="text" id="edit-name" enterkeyhint="next" autocomplete="off">
+          </div>
+          <div>
+            <label for="edit-score">คะแนน</label>
+            <input type="text" id="edit-score" inputmode="decimal" enterkeyhint="done" autocomplete="off">
+          </div>
+        </div>
+        <div id="edit-warning" class="msg-box msg-warn hidden" role="status"></div>
+        <div id="edit-error" class="msg-box msg-error hidden" role="alert"></div>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" id="btn-edit-cancel" class="btn-secondary">ยกเลิก</button>
+        <button type="submit" id="btn-edit-save" class="btn-primary">บันทึกการแก้ไข</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Delete Single Record Confirmation Dialog -->
+  <dialog id="dialog-delete" aria-labelledby="dialog-delete-title">
+    <div class="dialog-body">
+      <h3 class="dialog-title" id="dialog-delete-title">ยืนยันการลบข้อมูล</h3>
+      <p class="dialog-text" id="dialog-delete-message"></p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btn-delete-cancel" class="btn-secondary">ยกเลิก</button>
+      <button type="button" id="btn-delete-confirm" class="btn-danger">ลบข้อมูล</button>
+    </div>
+  </dialog>
+
+  <!-- Clear All Confirmation Dialog -->
+  <dialog id="dialog-clear-all" aria-labelledby="dialog-clear-title">
+    <div class="dialog-body">
+      <h3 class="dialog-title" id="dialog-clear-title">ล้างข้อมูลคาบนี้ทั้งหมด</h3>
+      <p class="dialog-text" id="dialog-clear-message"></p>
+      <label class="dialog-checkbox">
+        <input type="checkbox" id="chk-clear-header" checked>
+        <span>ล้างข้อมูลตั้งค่าคาบเรียนด้วย (ห้องเรียน, คาบเรียน, เวลาเรียน)</span>
+      </label>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btn-clear-cancel" class="btn-secondary">ยกเลิก</button>
+      <button type="button" id="btn-clear-confirm" class="btn-danger">ยืนยันล้างข้อมูลทั้งหมด</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'classroom_score_tracker_v2';
+      const CLASSROOMS_KEY = 'classroom_score_tracker_rooms_v1';
+      const ROSTER_KEY = 'classroom_score_tracker_roster_v2';
+      const MAX_CLASSROOM_HISTORY = 30;
+
+      // DOM Elements — Session Header
+      const inputClassroom = document.getElementById('input-classroom');
+      const classroomDatalist = document.getElementById('classroom-datalist');
+      const inputDate = document.getElementById('input-date');
+      const inputPeriod = document.getElementById('input-period');
+      const inputClassTime = document.getElementById('input-class-time');
+      const btnCurrentTime = document.getElementById('btn-current-time');
+      const rosterInfo = document.getElementById('roster-info');
+      const inputRosterFile = document.getElementById('input-roster-file');
+      const btnImportRoster = document.getElementById('btn-import-roster');
+      const btnClearRoster = document.getElementById('btn-clear-roster');
+
+      // DOM Elements — Rapid-Fire
+      const inputNickname = document.getElementById('input-nickname');
+      const nameSuggestions = document.getElementById('name-suggestions');
+      const scoreButtonsGrid = document.getElementById('score-buttons-grid');
+      const matchedStudentHint = document.getElementById('matched-student-hint');
+      const duplicateWarning = document.getElementById('duplicate-warning');
+      const rapidError = document.getElementById('rapid-error');
+      const rapidStatus = document.getElementById('rapid-status');
+
+      // DOM Elements — Summary & Missing
+      const statCount = document.getElementById('stat-count');
+      const statAvg = document.getElementById('stat-avg');
+      const statMax = document.getElementById('stat-max');
+      const statMin = document.getElementById('stat-min');
+      const missingHint = document.getElementById('missing-hint');
+      const missingContent = document.getElementById('missing-content');
+      const missingHeader = document.getElementById('missing-header');
+      const missingComplete = document.getElementById('missing-complete');
+      const missingList = document.getElementById('missing-list');
+
+      // DOM Elements — Table & Global Actions
+      const recordsTbody = document.getElementById('records-tbody');
+      const tableCountBadge = document.getElementById('table-count-badge');
+      const btnExportCsv = document.getElementById('btn-export-csv');
+      const btnClearAll = document.getElementById('btn-clear-all');
+      const autosaveStatus = document.getElementById('autosave-status');
+
+      // DOM Elements — Dialogs
+      const dialogEdit = document.getElementById('dialog-edit');
+      const formEdit = document.getElementById('form-edit');
+      const editNameInput = document.getElementById('edit-name');
+      const editScoreInput = document.getElementById('edit-score');
+      const editWarning = document.getElementById('edit-warning');
+      const editError = document.getElementById('edit-error');
+      const btnEditCancel = document.getElementById('btn-edit-cancel');
+
+      const dialogDelete = document.getElementById('dialog-delete');
+      const dialogDeleteMessage = document.getElementById('dialog-delete-message');
+      const btnDeleteCancel = document.getElementById('btn-delete-cancel');
+      const btnDeleteConfirm = document.getElementById('btn-delete-confirm');
+
+      const dialogClearAll = document.getElementById('dialog-clear-all');
+      const dialogClearMessage = document.getElementById('dialog-clear-message');
+      const chkClearHeader = document.getElementById('chk-clear-header');
+      const btnClearCancel = document.getElementById('btn-clear-cancel');
+      const btnClearConfirm = document.getElementById('btn-clear-confirm');
+
+      // Application State
+      let state = {
+        session: {
+          classroom: '',
+          date: getTodayLocalISO(),
+          period: '',
+          classTime: ''
+        },
+        records: [] // Newest first: [{ nickname: string, fullName: string, score: number, savedAt: string }]
+      };
+
+      let classroomHistory = [];
+      let roster = []; // [{ nickname: string, fullName: string }]
+      let rosterByNick = new Map();
+      let currentSuggestions = [];
+      let activeSuggestionIndex = -1;
+      let selectedStudent = null; // { nickname, fullName } when explicitly picked
+      let editingOriginalNick = null;
+      let pendingDeleteNick = null;
+
+      // ---------- Utility Functions ----------
+
+      function pad2(num) {
+        return String(num).padStart(2, '0');
+      }
+
+      function getTodayLocalISO() {
+        const now = new Date();
+        return now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-' + pad2(now.getDate());
+      }
+
+      function getCurrentTimeHM() {
+        const now = new Date();
+        return pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+      }
+
+      function getCurrentTimeHMS() {
+        const now = new Date();
+        return pad2(now.getHours()) + ':' + pad2(now.getMinutes()) + ':' + pad2(now.getSeconds());
+      }
+
+      function formatNumber(num, maxDecimals) {
+        if (typeof num !== 'number' || !Number.isFinite(num)) return '-';
+        const factor = Math.pow(10, maxDecimals);
+        const rounded = Math.round((num + Number.EPSILON) * factor) / factor;
+        return Object.is(rounded, -0) ? '0' : String(rounded);
+      }
+
+      function formatScore(score) {
+        return formatNumber(score, 4);
+      }
+
+      function parseScore(raw) {
+        const trimmed = String(raw || '').trim();
+        if (!trimmed) return { ok: false, empty: true, value: null };
+        if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(trimmed)) return { ok: false, empty: false, value: null };
+        const num = Number(trimmed);
+        if (!Number.isFinite(num) || num < 0) return { ok: false, empty: false, value: null };
+        return { ok: true, empty: false, value: num };
+      }
+
+      function nameKey(name) {
+        return String(name || '').trim().toLowerCase();
+      }
+
+      function findRecordByNickname(nickname) {
+        const key = nameKey(nickname);
+        if (!key) return null;
+        return state.records.find(function (rec) {
+          return nameKey(rec.nickname) === key;
+        }) || null;
+      }
+
+      function isEnterKey(e) {
+        return (e.key === 'Enter' || e.keyCode === 13) && !e.isComposing;
+      }
+
+      // ---------- Thai Fuzzy Matching & Roster Engine ----------
+
+      function rebuildRosterIndex() {
+        rosterByNick = new Map();
+        for (let i = 0; i < roster.length; i++) {
+          rosterByNick.set(nameKey(roster[i].nickname), roster[i]);
+        }
+      }
+
+      function normalizeThai(str) {
+        return String(str || '')
+          .toLowerCase()
+          .replace(/^(?:ด\.ช\.|ด\.ญ\.|เด็กชาย|เด็กหญิง|นาย|นางสาว|น\.ส\.|นาง)\s*/g, '')
+          .replace(/[\u0E48-\u0E4E]/g, '')
+          .replace(/[\s\-_.]+/g, '')
+          .trim();
+      }
+
+      function toThaiSoundex(str) {
+        const base = normalizeThai(str)
+          .replace(/[\u0E31\u0E34-\u0E3A\u0E47]/g, '');
+        const map = {
+          'ศ': 'ส', 'ษ': 'ส', 'ซ': 'ส',
+          'ท': 'ท', 'ธ': 'ท', 'ฑ': 'ท', 'ฒ': 'ท', 'ถ': 'ท', 'ฐ': 'ท', 'ต': 'ท', 'ฏ': 'ท', 'ด': 'ท', 'ฎ': 'ท',
+          'ณ': 'น', 'ญ': 'ย',
+          'ข': 'ก', 'ฃ': 'ก', 'ค': 'ก', 'ฅ': 'ก', 'ฆ': 'ก',
+          'ฉ': 'ช', 'ฌ': 'ช', 'จ': 'ช',
+          'ผ': 'พ', 'ภ': 'พ', 'ป': 'พ', 'บ': 'พ',
+          'ฝ': 'ฟ',
+          'ร': 'ล', 'ฬ': 'ล'
+        };
+        let out = '';
+        for (let i = 0; i < base.length; i++) {
+          const ch = base[i];
+          const mapped = map[ch] || ch;
+          if (mapped !== out[out.length - 1]) {
+            out += mapped;
+          }
+        }
+        return out;
+      }
+
+      function levenshtein(a, b) {
+        if (a === b) return 0;
+        const m = a.length;
+        const n = b.length;
+        if (m === 0) return n;
+        if (n === 0) return m;
+
+        const prev = new Array(n + 1);
+        const curr = new Array(n + 1);
+        for (let j = 0; j <= n; j++) prev[j] = j;
+
+        for (let i = 1; i <= m; i++) {
+          curr[0] = i;
+          const ca = a.charCodeAt(i - 1);
+          for (let j = 1; j <= n; j++) {
+            const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+            const del = prev[j] + 1;
+            const ins = curr[j - 1] + 1;
+            const sub = prev[j - 1] + cost;
+            curr[j] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+          }
+          for (let j = 0; j <= n; j++) prev[j] = curr[j];
+        }
+        return prev[n];
+      }
+
+      function scoreTextMatch(queryRaw, targetRaw) {
+        const q = String(queryRaw || '').trim().toLowerCase();
+        const t = String(targetRaw || '').trim().toLowerCase();
+        if (!q || !t) return 0;
+
+        if (t === q) return 100;
+        if (t.indexOf(q) === 0) return 94;
+        if (t.indexOf(q) !== -1) return 86;
+
+        const qNorm = normalizeThai(q);
+        const tNorm = normalizeThai(t);
+        if (qNorm && tNorm) {
+          if (tNorm === qNorm) return 95;
+          if (tNorm.indexOf(qNorm) === 0) return 90;
+          if (tNorm.indexOf(qNorm) !== -1) return 82;
+        }
+
+        const qSdx = toThaiSoundex(q);
+        const tSdx = toThaiSoundex(t);
+        let best = 0;
+
+        if (qSdx && tSdx) {
+          if (tSdx === qSdx) best = Math.max(best, 88);
+          else if (tSdx.indexOf(qSdx) === 0) best = Math.max(best, 80);
+          else if (tSdx.indexOf(qSdx) !== -1) best = Math.max(best, 72);
+
+          const sdxMax = Math.max(qSdx.length, tSdx.length);
+          const sdxDist = levenshtein(qSdx, tSdx);
+          const sdxSim = Math.round(((sdxMax - sdxDist) / sdxMax) * 78);
+          if (sdxSim > best) best = sdxSim;
+        }
+
+        if (qNorm && tNorm) {
+          const normMax = Math.max(qNorm.length, tNorm.length);
+          const normDist = levenshtein(qNorm, tNorm);
+          const normSim = Math.round(((normMax - normDist) / normMax) * 84);
+          if (normSim > best) best = normSim;
+        }
+
+        return best;
+      }
+
+      function searchRoster(query) {
+        const q = String(query || '').trim();
+        if (!q || roster.length === 0) return [];
+
+        const matches = [];
+        for (let i = 0; i < roster.length; i++) {
+          const stu = roster[i];
+          const nickScore = scoreTextMatch(q, stu.nickname);
+          const fullScore = stu.fullName ? Math.round(scoreTextMatch(q, stu.fullName) * 0.94) : 0;
+          const score = nickScore >= fullScore ? nickScore : fullScore;
+          if (score >= 40) {
+            matches.push({ student: stu, score: score });
+          }
+        }
+
+        matches.sort(function (a, b) {
+          if (b.score !== a.score) return b.score - a.score;
+          return a.student.nickname.localeCompare(b.student.nickname, 'th');
+        });
+
+        return matches.slice(0, 5);
+      }
+
+      function parseCsvLine(line) {
+        const result = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (inQuotes) {
+            if (ch === '"') {
+              if (line[i + 1] === '"') {
+                cur += '"';
+                i++;
+              } else {
+                inQuotes = false;
+              }
+            } else {
+              cur += ch;
+            }
+          } else if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            result.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        result.push(cur.trim());
+        return result;
+      }
+
+      function parseRosterCsv(text) {
+        const clean = String(text || '').replace(/^\uFEFF/, '');
+        const lines = clean.split(/\r?\n/).filter(function (l) {
+          return l.trim() !== '';
+        });
+        if (lines.length === 0) return [];
+
+        const items = [];
+        const seen = new Set();
+
+        for (let i = 0; i < lines.length; i++) {
+          const cols = parseCsvLine(lines[i]);
+          if (cols.length === 0) continue;
+
+          if (i === 0) {
+            const firstCol = cols[0].toLowerCase();
+            if (/^(เลขที่|ลำดับ|seat|no\.?|id|ชื่อเล่น|ชื่อ|name|nickname)$/.test(firstCol)) {
+              continue;
+            }
+          }
+
+          let nickname = '';
+          let fullName = '';
+
+          if (cols.length === 1) {
+            nickname = cols[0];
+          } else if (/^\d+$/.test(cols[0])) {
+            // Supports CSVs with leading seat number column (e.g. เลขที่,ชื่อเล่น,ชื่อ-นามสกุล)
+            nickname = cols[1] || '';
+            fullName = cols[2] || '';
+          } else {
+            nickname = cols[0] || '';
+            fullName = cols[1] || '';
+          }
+
+          nickname = (nickname || fullName).trim();
+          fullName = fullName.trim();
+          if (!nickname) continue;
+
+          const key = nameKey(nickname);
+          if (seen.has(key)) continue;
+          seen.add(key);
+
+          items.push({
+            nickname: nickname,
+            fullName: fullName
+          });
+        }
+
+        return items;
+      }
+
+      function saveRoster() {
+        try {
+          localStorage.setItem(ROSTER_KEY, JSON.stringify(roster));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function renderRosterUI() {
+        if (roster.length === 0) {
+          rosterInfo.textContent = 'ยังไม่มีรายชื่อนักเรียน (นำเข้า CSV เพื่อเดาชื่อเล่นอัตโนมัติ)';
+          rosterInfo.classList.remove('has-roster');
+          btnClearRoster.classList.add('hidden');
+        } else {
+          rosterInfo.textContent = 'โหลดรายชื่อแล้ว ' + roster.length + ' คน (พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ได้ทันที)';
+          rosterInfo.classList.add('has-roster');
+          btnClearRoster.classList.remove('hidden');
+        }
+      }
+
+      function hideSuggestions() {
+        currentSuggestions = [];
+        activeSuggestionIndex = -1;
+        nameSuggestions.textContent = '';
+        nameSuggestions.classList.add('hidden');
+      }
+
+      function renderSuggestions(matches) {
+        currentSuggestions = matches;
+        activeSuggestionIndex = matches.length > 0 ? 0 : -1;
+        nameSuggestions.textContent = '';
+
+        if (matches.length === 0) {
+          nameSuggestions.classList.add('hidden');
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < matches.length; i++) {
+          const item = matches[i];
+          const stu = item.student;
+          const li = document.createElement('li');
+          li.className = 'suggestion-item' + (i === activeSuggestionIndex ? ' is-active' : '');
+          li.setAttribute('role', 'option');
+          li.dataset.index = String(i);
+
+          const main = document.createElement('div');
+          main.className = 'suggestion-main';
+
+          const primary = document.createElement('span');
+          primary.className = 'suggestion-primary';
+          primary.textContent = stu.nickname;
+          main.appendChild(primary);
+
+          if (stu.fullName && stu.fullName !== stu.nickname) {
+            const sub = document.createElement('span');
+            sub.className = 'suggestion-sub';
+            sub.textContent = stu.fullName;
+            main.appendChild(sub);
+          }
+
+          const pct = document.createElement('span');
+          pct.className = 'suggestion-pct';
+          pct.textContent = item.score + '%';
+
+          li.appendChild(main);
+          li.appendChild(pct);
+          frag.appendChild(li);
+        }
+
+        nameSuggestions.appendChild(frag);
+        nameSuggestions.classList.remove('hidden');
+      }
+
+      function updateActiveSuggestionHighlight() {
+        const items = nameSuggestions.children;
+        for (let i = 0; i < items.length; i++) {
+          if (i === activeSuggestionIndex) {
+            items[i].classList.add('is-active');
+          } else {
+            items[i].classList.remove('is-active');
+          }
+        }
+      }
+
+      function resolveTargetStudent() {
+        if (selectedStudent) return selectedStudent;
+
+        const raw = inputNickname.value.trim();
+        if (!raw) return null;
+
+        const exact = rosterByNick.get(nameKey(raw));
+        if (exact) return exact;
+
+        if (currentSuggestions.length > 0) {
+          const idx = activeSuggestionIndex >= 0 ? activeSuggestionIndex : 0;
+          return currentSuggestions[idx].student;
+        }
+
+        return { nickname: raw, fullName: '' };
+      }
+
+      function updateMatchedAndDuplicateUI() {
+        const target = resolveTargetStudent();
+        if (!target) {
+          matchedStudentHint.textContent = '';
+          matchedStudentHint.classList.add('hidden');
+          duplicateWarning.textContent = '';
+          duplicateWarning.classList.add('hidden');
+          inputNickname.classList.remove('input-warning');
+          return;
+        }
+
+        if (selectedStudent || rosterByNick.has(nameKey(target.nickname))) {
+          matchedStudentHint.textContent =
+            'เลือกนักเรียน: ' + target.nickname +
+            (target.fullName && target.fullName !== target.nickname ? ' (' + target.fullName + ')' : '') +
+            ' — กดคะแนน 1–5 ด้านบนเพื่อบันทึก';
+          matchedStudentHint.classList.remove('hidden');
+        } else {
+          matchedStudentHint.textContent = '';
+          matchedStudentHint.classList.add('hidden');
+        }
+
+        const existing = findRecordByNickname(target.nickname);
+        if (existing) {
+          duplicateWarning.textContent =
+            target.nickname + ' มีคะแนนเดิมแล้ว (' + formatScore(existing.score) + ' คะแนน) กดคะแนนเพื่อทับค่าเดิม';
+          duplicateWarning.classList.remove('hidden');
+          inputNickname.classList.add('input-warning');
+        } else {
+          duplicateWarning.textContent = '';
+          duplicateWarning.classList.add('hidden');
+          inputNickname.classList.remove('input-warning');
+        }
+      }
+
+      function selectSuggestion(index) {
+        if (index < 0 || index >= currentSuggestions.length) return;
+        const stu = currentSuggestions[index].student;
+        selectedStudent = stu;
+        inputNickname.value = stu.nickname;
+        hideSuggestions();
+        clearRapidError();
+        updateMatchedAndDuplicateUI();
+      }
+
+      // ---------- Storage Functions ----------
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          autosaveStatus.textContent = 'บันทึกอัตโนมัติในเครื่องล่าสุด ' + getCurrentTimeHMS();
+        } catch (err) {
+          autosaveStatus.textContent = 'ไม่สามารถบันทึกข้อมูลลงเครื่องได้ (พื้นที่จัดเก็บถูกจำกัด)';
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              const s = parsed.session || {};
+              state.session = {
+                classroom: typeof s.classroom === 'string' ? s.classroom : '',
+                date: typeof s.date === 'string' && s.date ? s.date : getTodayLocalISO(),
+                period: typeof s.period === 'string' ? s.period : '',
+                classTime: typeof s.classTime === 'string' ? s.classTime : ''
+              };
+              if (Array.isArray(parsed.records)) {
+                const seen = new Set();
+                state.records = [];
+                for (let i = 0; i < parsed.records.length; i++) {
+                  const r = parsed.records[i];
+                  if (!r || typeof r !== 'object') continue;
+                  const nick = typeof r.nickname === 'string' ? r.nickname.trim() : '';
+                  const score = Number(r.score);
+                  if (!nick || !Number.isFinite(score) || score < 0) continue;
+                  const k = nameKey(nick);
+                  if (seen.has(k)) continue;
+                  seen.add(k);
+                  state.records.push({
+                    nickname: nick,
+                    fullName: typeof r.fullName === 'string' ? r.fullName : '',
+                    score: score,
+                    savedAt: typeof r.savedAt === 'string' ? r.savedAt : ''
+                  });
+                }
+              }
+            }
+          }
+        } catch (err) {
+          state.session.date = getTodayLocalISO();
+          state.records = [];
+        }
+
+        try {
+          const rawRooms = localStorage.getItem(CLASSROOMS_KEY);
+          if (rawRooms) {
+            const parsedRooms = JSON.parse(rawRooms);
+            if (Array.isArray(parsedRooms)) {
+              classroomHistory = parsedRooms
+                .filter(function (item) { return typeof item === 'string' && item.trim() !== ''; })
+                .slice(0, MAX_CLASSROOM_HISTORY);
+            }
+          }
+        } catch (err) {
+          classroomHistory = [];
+        }
+
+        try {
+          const rawRoster = localStorage.getItem(ROSTER_KEY);
+          if (rawRoster) {
+            const parsedRoster = JSON.parse(rawRoster);
+            if (Array.isArray(parsedRoster)) {
+              roster = parsedRoster.filter(function (item) {
+                return item && typeof item.nickname === 'string' && item.nickname.trim() !== '';
+              });
+              rebuildRosterIndex();
+            }
+          }
+        } catch (err) {
+          roster = [];
+          rebuildRosterIndex();
+        }
+      }
+
+      function rememberClassroom(name) {
+        const trimmed = String(name || '').trim();
+        if (!trimmed) return;
+        const filtered = classroomHistory.filter(function (item) {
+          return item !== trimmed;
+        });
+        filtered.unshift(trimmed);
+        classroomHistory = filtered.slice(0, MAX_CLASSROOM_HISTORY);
+        try {
+          localStorage.setItem(CLASSROOMS_KEY, JSON.stringify(classroomHistory));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+        renderClassroomDatalist();
+      }
+
+      // ---------- Render Functions ----------
+
+      function renderClassroomDatalist() {
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < classroomHistory.length; i++) {
+          const opt = document.createElement('option');
+          opt.value = classroomHistory[i];
+          frag.appendChild(opt);
+        }
+        classroomDatalist.textContent = '';
+        classroomDatalist.appendChild(frag);
+      }
+
+      function syncSessionInputsFromState() {
+        inputClassroom.value = state.session.classroom;
+        inputDate.value = state.session.date || getTodayLocalISO();
+        inputPeriod.value = state.session.period;
+        inputClassTime.value = state.session.classTime;
+      }
+
+      function renderSummary() {
+        const count = state.records.length;
+        const totalStudents = roster.length;
+
+        statCount.textContent = '';
+        const countText = document.createTextNode(String(count) + ' ');
+        const countUnit = document.createElement('span');
+        countUnit.className = 'stat-sub';
+        countUnit.textContent = totalStudents > 0 ? '/ ' + totalStudents + ' คน' : 'คน';
+        statCount.appendChild(countText);
+        statCount.appendChild(countUnit);
+
+        if (count === 0) {
+          statAvg.textContent = '-';
+          statMax.textContent = '-';
+          statMin.textContent = '-';
+        } else {
+          let sum = 0;
+          let max = state.records[0].score;
+          let min = state.records[0].score;
+          for (let i = 0; i < count; i++) {
+            const sc = state.records[i].score;
+            sum += sc;
+            if (sc > max) max = sc;
+            if (sc < min) min = sc;
+          }
+          statAvg.textContent = formatNumber(sum / count, 2);
+          statMax.textContent = formatScore(max);
+          statMin.textContent = formatScore(min);
+        }
+
+        // Missing students from roster
+        if (totalStudents === 0) {
+          missingHint.classList.remove('hidden');
+          missingContent.classList.add('hidden');
+        } else {
+          missingHint.classList.add('hidden');
+          missingContent.classList.remove('hidden');
+
+          const existingKeys = new Set();
+          for (let i = 0; i < count; i++) {
+            existingKeys.add(nameKey(state.records[i].nickname));
+          }
+
+          const missing = [];
+          for (let i = 0; i < roster.length; i++) {
+            if (!existingKeys.has(nameKey(roster[i].nickname))) {
+              missing.push(roster[i]);
+            }
+          }
+
+          missingHeader.textContent = 'ยังไม่มีคะแนน (' + missing.length + ' คน):';
+          missingList.textContent = '';
+
+          if (missing.length === 0) {
+            missingComplete.classList.remove('hidden');
+          } else {
+            missingComplete.classList.add('hidden');
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < missing.length; i++) {
+              const stu = missing[i];
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'missing-chip';
+              btn.textContent = stu.nickname;
+              btn.title = stu.fullName ? stu.nickname + ' (' + stu.fullName + ')' : stu.nickname;
+              btn.dataset.nickname = stu.nickname;
+              frag.appendChild(btn);
+            }
+            missingList.appendChild(frag);
+          }
+        }
+      }
+
+      function renderTable() {
+        const count = state.records.length;
+        tableCountBadge.textContent = String(count);
+        btnExportCsv.disabled = count === 0;
+
+        recordsTbody.textContent = '';
+
+        if (count === 0) {
+          const tr = document.createElement('tr');
+          tr.className = 'empty-row';
+          const td = document.createElement('td');
+          td.colSpan = 5;
+          td.textContent = 'ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ด้านบนเพื่อเริ่มบันทึก';
+          tr.appendChild(td);
+          recordsTbody.appendChild(tr);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const rec = state.records[i];
+          const tr = document.createElement('tr');
+
+          const tdIdx = document.createElement('td');
+          tdIdx.className = 'col-num';
+          tdIdx.textContent = String(i + 1);
+
+          const tdName = document.createElement('td');
+          tdName.className = 'cell-name';
+          tdName.textContent = rec.nickname;
+          if (rec.fullName && rec.fullName !== rec.nickname) {
+            const sub = document.createElement('span');
+            sub.className = 'cell-fullname';
+            sub.textContent = rec.fullName;
+            tdName.appendChild(sub);
+          }
+
+          const tdScore = document.createElement('td');
+          tdScore.className = 'col-score cell-score';
+          tdScore.textContent = formatScore(rec.score);
+
+          const tdTime = document.createElement('td');
+          tdTime.className = 'col-saved';
+          tdTime.textContent = rec.savedAt || '-';
+
+          const tdActions = document.createElement('td');
+          tdActions.className = 'cell-actions';
+
+          const actionGroup = document.createElement('div');
+          actionGroup.className = 'action-group';
+
+          const btnEdit = document.createElement('button');
+          btnEdit.type = 'button';
+          btnEdit.className = 'btn-secondary btn-sm';
+          btnEdit.textContent = 'แก้ไข';
+          btnEdit.dataset.action = 'edit';
+          btnEdit.dataset.nickname = rec.nickname;
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'btn-danger-outline btn-sm';
+          btnDel.textContent = 'ลบ';
+          btnDel.dataset.action = 'delete';
+          btnDel.dataset.nickname = rec.nickname;
+
+          actionGroup.appendChild(btnEdit);
+          actionGroup.appendChild(btnDel);
+          tdActions.appendChild(actionGroup);
+
+          tr.appendChild(tdIdx);
+          tr.appendChild(tdName);
+          tr.appendChild(tdScore);
+          tr.appendChild(tdTime);
+          tr.appendChild(tdActions);
+          frag.appendChild(tr);
+        }
+
+        recordsTbody.appendChild(frag);
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderTable();
+        updateMatchedAndDuplicateUI();
+      }
+
+      // ---------- Rapid-Fire Helpers ----------
+
+      function showRapidError(message) {
+        rapidError.textContent = message;
+        rapidError.classList.remove('hidden');
+        inputNickname.classList.add('input-error');
+        inputNickname.focus();
+      }
+
+      function clearRapidError() {
+        rapidError.textContent = '';
+        rapidError.classList.add('hidden');
+        inputNickname.classList.remove('input-error');
+      }
+
+      function submitScore(scoreVal) {
+        clearRapidError();
+
+        const target = resolveTargetStudent();
+        if (!target || !target.nickname) {
+          showRapidError('กรุณาพิมพ์ชื่อเล่นนักเรียนก่อนกดคะแนน');
+          return;
+        }
+
+        if (state.session.classroom.trim()) {
+          rememberClassroom(state.session.classroom);
+        }
+
+        const nick = target.nickname.trim();
+        const fullName = target.fullName || '';
+        const nowTime = getCurrentTimeHMS();
+        const key = nameKey(nick);
+
+        const existingIndex = state.records.findIndex(function (r) {
+          return nameKey(r.nickname) === key;
+        });
+
+        let statusText = '';
+        if (existingIndex !== -1) {
+          const oldScore = state.records[existingIndex].score;
+          state.records.splice(existingIndex, 1);
+          state.records.unshift({
+            nickname: nick,
+            fullName: fullName,
+            score: scoreVal,
+            savedAt: nowTime
+          });
+          statusText =
+            'อัปเดตแล้ว: ' + nick + ' = ' + formatScore(scoreVal) +
+            ' คะแนน (แทนค่าเดิม ' + formatScore(oldScore) + ') เวลา ' + nowTime;
+        } else {
+          state.records.unshift({
+            nickname: nick,
+            fullName: fullName,
+            score: scoreVal,
+            savedAt: nowTime
+          });
+          statusText =
+            'บันทึกแล้ว: ' + nick + ' = ' + formatScore(scoreVal) + ' คะแนน เวลา ' + nowTime;
+        }
+
+        saveState();
+
+        // Clear input and return focus immediately for next student
+        selectedStudent = null;
+        inputNickname.value = '';
+        hideSuggestions();
+        rapidStatus.textContent = statusText;
+        rapidStatus.classList.add('is-saved');
+
+        renderAll();
+        inputNickname.focus();
+      }
+
+      // ---------- CSV Export ----------
+
+      function escapeCsvField(val) {
+        const str = val === null || val === undefined ? '' : String(val);
+        if (/[",\r\n]/.test(str)) {
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+        return str;
+      }
+
+      function sanitizeFilenamePart(str) {
+        return String(str || '')
+          .trim()
+          .replace(/[\\/]+/g, '-')
+          .replace(/[:*?"<>|]+/g, '')
+          .replace(/\s+/g, '');
+      }
+
+      function buildCsvFilename() {
+        const parts = ['Score'];
+        const roomPart = sanitizeFilenamePart(state.session.classroom);
+        const datePart = sanitizeFilenamePart(state.session.date || getTodayLocalISO());
+        const periodPart = sanitizeFilenamePart(state.session.period);
+
+        if (roomPart) parts.push(roomPart);
+        if (datePart) parts.push(datePart);
+        if (periodPart) parts.push(periodPart);
+
+        return parts.join('_') + '.csv';
+      }
+
+      function exportCsv() {
+        if (state.records.length === 0) return;
+
+        if (state.session.classroom.trim()) {
+          rememberClassroom(state.session.classroom);
+        }
+
+        // Sort by roster order if present, otherwise Thai alphabetical
+        const rosterOrder = new Map();
+        for (let i = 0; i < roster.length; i++) {
+          rosterOrder.set(nameKey(roster[i].nickname), i);
+        }
+
+        const sorted = state.records.slice().sort(function (a, b) {
+          const ia = rosterOrder.has(nameKey(a.nickname)) ? rosterOrder.get(nameKey(a.nickname)) : 999999;
+          const ib = rosterOrder.has(nameKey(b.nickname)) ? rosterOrder.get(nameKey(b.nickname)) : 999999;
+          if (ia !== ib) return ia - ib;
+          return a.nickname.localeCompare(b.nickname, 'th');
+        });
+
+        const header = ['วันที่', 'คาบ', 'เวลา', 'ห้องเรียน', 'ชื่อเล่น', 'คะแนน', 'เวลาที่บันทึก'];
+        const lines = [header.map(escapeCsvField).join(',')];
+
+        const dateVal = state.session.date || getTodayLocalISO();
+        const periodVal = state.session.period || '';
+        const timeVal = state.session.classTime || '';
+        const roomVal = state.session.classroom || '';
+
+        for (let i = 0; i < sorted.length; i++) {
+          const rec = sorted[i];
+          const row = [
+            dateVal,
+            periodVal,
+            timeVal,
+            roomVal,
+            rec.nickname,
+            formatScore(rec.score),
+            rec.savedAt || ''
+          ];
+          lines.push(row.map(escapeCsvField).join(','));
+        }
+
+        const csvContent = '\uFEFF' + lines.join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = buildCsvFilename();
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      }
+
+      // ---------- Edit & Delete Dialogs ----------
+
+      function updateEditDuplicateWarning() {
+        const val = editNameInput.value.trim();
+        if (!val || nameKey(val) === nameKey(editingOriginalNick)) {
+          editWarning.textContent = '';
+          editWarning.classList.add('hidden');
+          return;
+        }
+        const collision = findRecordByNickname(val);
+        if (collision) {
+          editWarning.textContent =
+            collision.nickname + ' มีคะแนนเดิมแล้ว (' + formatScore(collision.score) +
+            ' คะแนน) หากบันทึกจะเขียนทับข้อมูลเดิม';
+          editWarning.classList.remove('hidden');
+        } else {
+          editWarning.textContent = '';
+          editWarning.classList.add('hidden');
+        }
+      }
+
+      function openEditDialog(nickname) {
+        const rec = findRecordByNickname(nickname);
+        if (!rec) return;
+
+        editingOriginalNick = rec.nickname;
+        editNameInput.value = rec.nickname;
+        editScoreInput.value = formatScore(rec.score);
+        editError.textContent = '';
+        editError.classList.add('hidden');
+        editWarning.textContent = '';
+        editWarning.classList.add('hidden');
+
+        dialogEdit.showModal();
+        editScoreInput.focus();
+        editScoreInput.select();
+      }
+
+      function saveEditDialog(e) {
+        e.preventDefault();
+        editError.textContent = '';
+        editError.classList.add('hidden');
+
+        const newNick = editNameInput.value.trim();
+        if (!newNick) {
+          editError.textContent = 'กรุณากรอกชื่อเล่น';
+          editError.classList.remove('hidden');
+          editNameInput.focus();
+          return;
+        }
+
+        const scoreResult = parseScore(editScoreInput.value);
+        if (!scoreResult.ok) {
+          editError.textContent = 'คะแนนต้องเป็นตัวเลข (เช่น 1, 2, 3, 4, 5)';
+          editError.classList.remove('hidden');
+          editScoreInput.focus();
+          return;
+        }
+
+        const newScore = scoreResult.value;
+        const nowTime = getCurrentTimeHMS();
+        const origKey = nameKey(editingOriginalNick);
+        const newKey = nameKey(newNick);
+        const stu = rosterByNick.get(newKey);
+        const newFullName = stu ? stu.fullName : '';
+
+        const origIdx = state.records.findIndex(function (r) {
+          return nameKey(r.nickname) === origKey;
+        });
+        if (origIdx === -1) {
+          dialogEdit.close();
+          return;
+        }
+
+        if (newKey !== origKey) {
+          const collideIdx = state.records.findIndex(function (r) {
+            return nameKey(r.nickname) === newKey;
+          });
+          if (collideIdx !== -1) {
+            state.records.splice(collideIdx, 1);
+          }
+          const updatedOrigIdx = state.records.findIndex(function (r) {
+            return nameKey(r.nickname) === origKey;
+          });
+          if (updatedOrigIdx !== -1) {
+            state.records[updatedOrigIdx] = {
+              nickname: newNick,
+              fullName: newFullName,
+              score: newScore,
+              savedAt: nowTime
+            };
+          }
+        } else {
+          state.records[origIdx] = {
+            nickname: newNick,
+            fullName: state.records[origIdx].fullName || newFullName,
+            score: newScore,
+            savedAt: nowTime
+          };
+        }
+
+        saveState();
+        renderAll();
+        rapidStatus.textContent =
+          'แก้ไขแล้ว: ' + newNick + ' = ' + formatScore(newScore) + ' คะแนน เวลา ' + nowTime;
+        rapidStatus.classList.add('is-saved');
+        dialogEdit.close();
+        inputNickname.focus();
+      }
+
+      function openDeleteDialog(nickname) {
+        const rec = findRecordByNickname(nickname);
+        if (!rec) return;
+        pendingDeleteNick = rec.nickname;
+        dialogDeleteMessage.textContent =
+          'ต้องการลบข้อมูลของ ' + rec.nickname + ' (' + formatScore(rec.score) + ' คะแนน) ใช่หรือไม่?';
+        dialogDelete.showModal();
+        btnDeleteConfirm.focus();
+      }
+
+      function confirmDeleteSingle() {
+        if (!pendingDeleteNick) return;
+        const key = nameKey(pendingDeleteNick);
+        const idx = state.records.findIndex(function (r) {
+          return nameKey(r.nickname) === key;
+        });
+        if (idx !== -1) {
+          const removed = state.records[idx];
+          state.records.splice(idx, 1);
+          saveState();
+          renderAll();
+          rapidStatus.textContent = 'ลบข้อมูล ' + removed.nickname + ' แล้ว';
+          rapidStatus.classList.remove('is-saved');
+        }
+        pendingDeleteNick = null;
+        dialogDelete.close();
+        inputNickname.focus();
+      }
+
+      function openClearAllDialog() {
+        const count = state.records.length;
+        dialogClearMessage.textContent =
+          count > 0
+            ? 'ต้องการลบข้อมูลคะแนนทั้งหมด ' + count + ' รายการของคาบนี้ใช่หรือไม่? (ไม่สามารถกู้คืนได้)'
+            : 'ยังไม่มีรายการคะแนนในตาราง ต้องการล้างข้อมูลตั้งค่าคาบเรียนใช่หรือไม่?';
+        chkClearHeader.checked = true;
+        dialogClearAll.showModal();
+      }
+
+      function confirmClearAll() {
+        state.records = [];
+        if (chkClearHeader.checked) {
+          state.session = {
+            classroom: '',
+            date: getTodayLocalISO(),
+            period: '',
+            classTime: ''
+          };
+          syncSessionInputsFromState();
+        }
+        selectedStudent = null;
+        inputNickname.value = '';
+        hideSuggestions();
+        clearRapidError();
+        rapidStatus.textContent = 'ล้างข้อมูลคาบนี้เรียบร้อยแล้ว';
+        rapidStatus.classList.remove('is-saved');
+
+        saveState();
+        renderAll();
+        dialogClearAll.close();
+        inputNickname.focus();
+      }
+
+      // ---------- Event Listeners ----------
+
+      // Session Header Auto-Save
+      inputClassroom.addEventListener('input', function () {
+        state.session.classroom = inputClassroom.value;
+        saveState();
+      });
+
+      inputClassroom.addEventListener('change', function () {
+        rememberClassroom(inputClassroom.value);
+      });
+
+      inputClassroom.addEventListener('blur', function () {
+        rememberClassroom(inputClassroom.value);
+      });
+
+      inputDate.addEventListener('input', function () {
+        state.session.date = inputDate.value || getTodayLocalISO();
+        saveState();
+      });
+
+      inputDate.addEventListener('change', function () {
+        state.session.date = inputDate.value || getTodayLocalISO();
+        saveState();
+      });
+
+      inputPeriod.addEventListener('input', function () {
+        state.session.period = inputPeriod.value;
+        saveState();
+      });
+
+      inputClassTime.addEventListener('input', function () {
+        state.session.classTime = inputClassTime.value;
+        saveState();
+      });
+
+      btnCurrentTime.addEventListener('click', function () {
+        inputClassTime.value = getCurrentTimeHM();
+        state.session.classTime = inputClassTime.value;
+        saveState();
+      });
+
+      // Roster Import / Clear Events
+      btnImportRoster.addEventListener('click', function () {
+        inputRosterFile.value = '';
+        inputRosterFile.click();
+      });
+
+      inputRosterFile.addEventListener('change', function () {
+        const file = inputRosterFile.files && inputRosterFile.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          const parsed = parseRosterCsv(reader.result);
+          if (parsed.length === 0) {
+            showRapidError('ไม่พบข้อมูลรายชื่อในไฟล์ CSV');
+            return;
+          }
+          roster = parsed;
+          rebuildRosterIndex();
+          saveRoster();
+          renderRosterUI();
+
+          clearRapidError();
+          rapidStatus.textContent = 'นำเข้ารายชื่อนักเรียนเรียบร้อยแล้ว (' + roster.length + ' คน)';
+          rapidStatus.classList.add('is-saved');
+          renderAll();
+          inputNickname.focus();
+        };
+        reader.readAsText(file, 'UTF-8');
+      });
+
+      btnClearRoster.addEventListener('click', function () {
+        roster = [];
+        rebuildRosterIndex();
+        saveRoster();
+        selectedStudent = null;
+        hideSuggestions();
+        renderRosterUI();
+        renderAll();
+        rapidStatus.textContent = 'ล้างรายชื่อนักเรียนแล้ว';
+        rapidStatus.classList.remove('is-saved');
+      });
+
+      // Rapid-Fire Nickname Input + Autocomplete
+      inputNickname.addEventListener('input', function () {
+        clearRapidError();
+        selectedStudent = null;
+        const raw = inputNickname.value.trim();
+
+        if (!raw) {
+          hideSuggestions();
+          updateMatchedAndDuplicateUI();
+          return;
+        }
+
+        if (roster.length > 0) {
+          const matches = searchRoster(raw);
+          renderSuggestions(matches);
+        } else {
+          hideSuggestions();
+        }
+        updateMatchedAndDuplicateUI();
+      });
+
+      inputNickname.addEventListener('keydown', function (e) {
+        if (currentSuggestions.length > 0) {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            activeSuggestionIndex = (activeSuggestionIndex + 1) % currentSuggestions.length;
+            updateActiveSuggestionHighlight();
+            return;
+          }
+          if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            activeSuggestionIndex =
+              (activeSuggestionIndex - 1 + currentSuggestions.length) % currentSuggestions.length;
+            updateActiveSuggestionHighlight();
+            return;
+          }
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            hideSuggestions();
+            return;
+          }
+        }
+
+        if (isEnterKey(e)) {
+          e.preventDefault();
+          if (currentSuggestions.length > 0) {
+            const idx = activeSuggestionIndex >= 0 ? activeSuggestionIndex : 0;
+            selectSuggestion(idx);
+          } else {
+            const raw = inputNickname.value.trim();
+            if (!raw) {
+              showRapidError('กรุณาพิมพ์ชื่อเล่นนักเรียนก่อน');
+              return;
+            }
+            updateMatchedAndDuplicateUI();
+          }
+          // Focus first score button so user can press 1-5 immediately
+          const firstScoreBtn = scoreButtonsGrid.querySelector('.btn-score-quick');
+          if (firstScoreBtn) firstScoreBtn.focus();
+        }
+      });
+
+      // Keyboard shortcut 1-5 when focus is on score buttons (or after selecting student)
+      scoreButtonsGrid.addEventListener('keydown', function (e) {
+        if (/^[1-5]$/.test(e.key)) {
+          e.preventDefault();
+          submitScore(Number(e.key));
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          inputNickname.focus();
+        }
+      });
+
+      // Click score button 1-5
+      scoreButtonsGrid.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-score]');
+        if (!btn) return;
+        const scoreVal = Number(btn.dataset.score);
+        if (Number.isFinite(scoreVal)) {
+          submitScore(scoreVal);
+        }
+      });
+
+      // Click suggestion item
+      nameSuggestions.addEventListener('mousedown', function (e) {
+        const li = e.target.closest('.suggestion-item');
+        if (!li) return;
+        e.preventDefault();
+        const idx = parseInt(li.dataset.index, 10);
+        if (!Number.isNaN(idx)) {
+          selectSuggestion(idx);
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('.name-autocomplete-wrap')) {
+          hideSuggestions();
+        }
+      });
+
+      // Click missing student chip -> select student ready for 1-5 tap
+      missingList.addEventListener('click', function (e) {
+        const chip = e.target.closest('.missing-chip');
+        if (!chip) return;
+        const nick = chip.dataset.nickname || '';
+        const stu = rosterByNick.get(nameKey(nick)) || { nickname: nick, fullName: '' };
+        selectedStudent = stu;
+        inputNickname.value = stu.nickname;
+        hideSuggestions();
+        clearRapidError();
+        updateMatchedAndDuplicateUI();
+        const firstScoreBtn = scoreButtonsGrid.querySelector('.btn-score-quick');
+        if (firstScoreBtn) firstScoreBtn.focus();
+      });
+
+      // Table Edit/Delete delegation
+      recordsTbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const nick = btn.dataset.nickname;
+        if (!nick) return;
+        if (btn.dataset.action === 'edit') {
+          openEditDialog(nick);
+        } else if (btn.dataset.action === 'delete') {
+          openDeleteDialog(nick);
+        }
+      });
+
+      // Dialog Events
+      editNameInput.addEventListener('input', updateEditDuplicateWarning);
+      editNameInput.addEventListener('keydown', function (e) {
+        if (isEnterKey(e)) {
+          e.preventDefault();
+          editScoreInput.focus();
+          editScoreInput.select();
+        }
+      });
+
+      formEdit.addEventListener('submit', saveEditDialog);
+      btnEditCancel.addEventListener('click', function () {
+        dialogEdit.close();
+      });
+
+      btnDeleteCancel.addEventListener('click', function () {
+        pendingDeleteNick = null;
+        dialogDelete.close();
+      });
+      btnDeleteConfirm.addEventListener('click', confirmDeleteSingle);
+
+      btnClearAll.addEventListener('click', openClearAllDialog);
+      btnClearCancel.addEventListener('click', function () {
+        dialogClearAll.close();
+      });
+      btnClearConfirm.addEventListener('click', confirmClearAll);
+
+      // Export CSV
+      btnExportCsv.addEventListener('click', exportCsv);
+
+      // ---------- Initialize App ----------
+      loadState();
+      renderClassroomDatalist();
+      renderRosterUI();
+      syncSessionInputsFromState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
