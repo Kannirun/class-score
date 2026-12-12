@@ -80,8 +80,31 @@
 
     .topbar-actions {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+    }
+
+    .export-option-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      min-height: 44px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .export-option-label input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
     }
 
     /* Cards */
@@ -124,7 +147,8 @@
 
     input[type="text"],
     input[type="date"],
-    input[type="number"] {
+    input[type="number"],
+    select {
       width: 100%;
       min-height: 44px;
       padding: 8px 12px;
@@ -139,7 +163,8 @@
 
     input[type="text"]:focus,
     input[type="date"]:focus,
-    input[type="number"]:focus {
+    input[type="number"]:focus,
+    select:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.16);
     }
@@ -301,6 +326,55 @@
       gap: 8px;
     }
 
+    /* CSV Target Column Panel */
+    .csv-column-panel {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-sm);
+    }
+
+    .csv-column-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .csv-column-badge {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .csv-column-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .csv-column-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .csv-column-note.is-warn {
+      color: var(--warn-text);
+      font-weight: 600;
+    }
+
+    .csv-column-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     /* Rapid-Fire Nickname + Score 1-5 Zone */
     .name-autocomplete-wrap {
       position: relative;
@@ -332,7 +406,7 @@
       border: 1.5px solid var(--primary);
       border-radius: var(--radius-sm);
       box-shadow: 0 6px 18px rgba(17, 24, 39, 0.14);
-      max-height: 260px;
+      max-height: 280px;
       overflow-y: auto;
     }
 
@@ -367,6 +441,19 @@
       color: var(--text);
     }
 
+    .seat-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #eef2f6;
+      padding: 1px 6px;
+      border-radius: 5px;
+      margin-right: 6px;
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
     .suggestion-sub {
       font-size: 0.84rem;
       color: var(--text-muted);
@@ -395,7 +482,7 @@
 
     .score-buttons-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 8px;
     }
 
@@ -416,9 +503,19 @@
       border-color: var(--primary-hover);
     }
 
+    .btn-score-quick[data-score="0"] {
+      background: #475569;
+      border-color: #475569;
+    }
+
+    .btn-score-quick[data-score="0"]:hover {
+      background: #334155;
+      border-color: #334155;
+    }
+
     .btn-score-quick:focus {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.3);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.35);
     }
 
     .rapid-messages {
@@ -645,12 +742,16 @@
 
     /* Native Dialog */
     dialog {
-      width: min(440px, calc(100vw - 24px));
+      width: min(460px, calc(100vw - 24px));
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 0;
       background: #ffffff;
       color: var(--text);
+    }
+
+    dialog.dialog-wide {
+      width: min(860px, calc(100vw - 24px));
     }
 
     dialog::backdrop {
@@ -700,6 +801,7 @@
 
     .dialog-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: flex-end;
       gap: 8px;
       padding: 12px 18px 16px;
@@ -707,6 +809,56 @@
       border-top: 1px solid var(--border);
       border-bottom-left-radius: var(--radius);
       border-bottom-right-radius: var(--radius);
+    }
+
+    /* Preview Dialog Table */
+    .preview-table-wrap {
+      max-height: 55vh;
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .preview-table th.is-target-col {
+      background: #dbeafe;
+      color: #1e3a8a;
+      border-left: 2px solid var(--primary);
+      border-right: 2px solid var(--primary);
+    }
+
+    .preview-table td.is-target-col {
+      background: #eff6ff;
+      font-weight: 700;
+      color: var(--primary);
+      border-left: 2px solid #93c5fd;
+      border-right: 2px solid #93c5fd;
+    }
+
+    .preview-table td.is-new-row-cell {
+      background: #f0fdf4;
+    }
+
+    .preview-table td.is-dash-cell {
+      background: #f8fafc;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-left: 2px solid #93c5fd;
+      border-right: 2px solid #93c5fd;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .preview-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
     }
 
     /* Responsive Breakpoints */
@@ -718,6 +870,10 @@
 
       .summary-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .csv-column-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -746,9 +902,13 @@
         font-size: 1.2rem !important;
       }
 
+      .score-buttons-grid {
+        gap: 6px;
+      }
+
       .btn-score-quick {
-        min-height: 54px;
-        font-size: 1.35rem;
+        min-height: 52px;
+        font-size: 1.25rem;
       }
 
       thead th,
@@ -768,6 +928,16 @@
         <span class="autosave-note" id="autosave-status">บันทึกอัตโนมัติในเครื่อง (Offline)</span>
       </div>
       <div class="topbar-actions">
+        <label class="export-option-label hidden" id="export-include-missing-wrap" title="ส่งออกรายชื่อครบทั้งห้อง โดยคนที่ยังไม่ได้เช็คชื่อจะเว้นช่องคะแนนว่างไว้">
+          <input type="checkbox" id="chk-export-all-roster">
+          <span>รวมคนที่ยังไม่มีคะแนน</span>
+        </label>
+        <label class="export-option-label hidden" id="fill-dash-option-wrap" title="เติมเครื่องหมาย - ลงในช่องคะแนนของนักเรียนที่ยังไม่ได้บันทึกคะแนนก่อนบันทึกหรือดาวน์โหลด CSV">
+          <input type="checkbox" id="chk-fill-dash-unscored">
+          <span>เติม - คนไม่ได้คะแนน</span>
+        </label>
+        <button type="button" id="btn-preview-csv" class="btn-secondary hidden">ดูตัวอย่าง CSV</button>
+        <button type="button" id="btn-save-overwrite" class="btn-primary hidden" disabled>บันทึกทับไฟล์เดิม</button>
         <button type="button" id="btn-export-csv" class="btn-success" disabled>Export CSV</button>
       </div>
     </header>
@@ -804,16 +974,39 @@
       </div>
 
       <div class="roster-bar">
-        <div class="roster-info" id="roster-info">ยังไม่มีรายชื่อนักเรียน (นำเข้า CSV เพื่อเดาชื่อเล่นอัตโนมัติ)</div>
+        <div class="roster-info" id="roster-info">ยังไม่มีรายชื่อนักเรียน (เปิดไฟล์ CSV เพื่อเดาชื่อและเติมคะแนนลงไฟล์โดยตรง)</div>
         <div class="roster-actions">
           <input type="file" id="input-roster-file" accept=".csv,.txt,text/csv" class="hidden">
-          <button type="button" id="btn-import-roster" class="btn-secondary btn-sm">นำเข้า CSV รายชื่อ</button>
-          <button type="button" id="btn-clear-roster" class="btn-danger-outline btn-sm hidden">ล้างรายชื่อ</button>
+          <button type="button" id="btn-import-roster" class="btn-secondary btn-sm">เปิดไฟล์ CSV</button>
+          <button type="button" id="btn-clear-roster" class="btn-danger-outline btn-sm hidden">ล้างไฟล์ CSV</button>
+        </div>
+      </div>
+
+      <!-- CSV Target Column Panel (shown when a CSV file is imported) -->
+      <div class="csv-column-panel hidden" id="csv-column-panel">
+        <div class="csv-column-top">
+          <span class="csv-column-badge" id="csv-detect-badge"></span>
+        </div>
+        <div class="csv-column-grid">
+          <div>
+            <label for="select-target-column">คอลัมน์ที่จะเติมคะแนนลงใน CSV</label>
+            <select id="select-target-column"></select>
+          </div>
+          <div id="new-col-header-wrap">
+            <label for="input-new-col-header">ชื่อหัวคอลัมน์ใหม่</label>
+            <input type="text" id="input-new-col-header" placeholder="เช่น ครั้งที่ 2 หรือ 2026-12-12">
+          </div>
+        </div>
+        <div class="csv-column-note" id="csv-column-note"></div>
+        <div class="csv-column-actions">
+          <button type="button" id="btn-commit-next-col" class="btn-secondary btn-sm" disabled>
+            เก็บคะแนนคาบนี้ลงชีต → เลื่อนไปคอลัมน์ถัดไป
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- 2. Rapid-Fire Nickname + Score 1-5 Zone -->
+    <!-- 2. Rapid-Fire Nickname + Score 0-5 Zone -->
     <section class="card card-rapid" aria-label="พิมพ์ชื่อเล่นและกดคะแนน">
       <div class="name-autocomplete-wrap">
         <label for="input-nickname" class="rapid-label">ชื่อเล่นนักเรียน</label>
@@ -828,8 +1021,9 @@
         <ul id="name-suggestions" class="suggestions-list hidden" role="listbox" aria-label="รายชื่อที่ใกล้เคียง"></ul>
       </div>
 
-      <div class="score-buttons-label">กดคะแนนเพื่อบันทึกทันที (หรือกดเลข 1–5 บนคีย์บอร์ดหลังเลือกชื่อ)</div>
+      <div class="score-buttons-label">กดคะแนนเพื่อบันทึกทันที (หรือกดเลข 0–5 บนคีย์บอร์ดหลังเลือกชื่อ)</div>
       <div class="score-buttons-grid" id="score-buttons-grid">
+        <button type="button" class="btn-score-quick" data-score="0">0</button>
         <button type="button" class="btn-score-quick" data-score="1">1</button>
         <button type="button" class="btn-score-quick" data-score="2">2</button>
         <button type="button" class="btn-score-quick" data-score="3">3</button>
@@ -841,7 +1035,7 @@
         <div id="matched-student-hint" class="matched-student-hint hidden" role="status" aria-live="polite"></div>
         <div id="duplicate-warning" class="msg-box msg-warn hidden" role="status" aria-live="polite"></div>
         <div id="rapid-error" class="msg-box msg-error hidden" role="alert"></div>
-        <div id="rapid-status" class="msg-status">พิมพ์ชื่อเล่น แล้วกดปุ่มคะแนน 1–5 ด้านบนเพื่อบันทึกทันที</div>
+        <div id="rapid-status" class="msg-status">พิมพ์ชื่อเล่น แล้วกดปุ่มคะแนน 0–5 ด้านบนเพื่อบันทึกทันที</div>
       </div>
     </section>
 
@@ -867,7 +1061,7 @@
       </div>
 
       <div class="missing-panel" id="missing-panel">
-        <div class="missing-hint" id="missing-hint">นำเข้าไฟล์ CSV รายชื่อด้านบน เพื่อแสดงรายชื่อนักเรียนที่ยังไม่มีคะแนน</div>
+        <div class="missing-hint" id="missing-hint">เปิดไฟล์ CSV รายชื่อด้านบน เพื่อแสดงรายชื่อนักเรียนที่ยังไม่มีคะแนน</div>
         <div id="missing-content" class="hidden">
           <div class="missing-header" id="missing-header"></div>
           <div id="missing-complete" class="missing-complete hidden">เช็คชื่อและบันทึกครบทุกคนแล้ว</div>
@@ -898,7 +1092,7 @@
           </thead>
           <tbody id="records-tbody">
             <tr class="empty-row">
-              <td colspan="5">ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ด้านบนเพื่อเริ่มบันทึก</td>
+              <td colspan="5">ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 0–5 ด้านบนเพื่อเริ่มบันทึก</td>
             </tr>
           </tbody>
         </table>
@@ -959,13 +1153,41 @@
     </div>
   </dialog>
 
+  <!-- CSV Preview Dialog -->
+  <dialog id="dialog-csv-preview" class="dialog-wide" aria-labelledby="dialog-preview-title">
+    <div class="dialog-body">
+      <h3 class="dialog-title" id="dialog-preview-title">ตัวอย่างตาราง CSV ที่จะบันทึก</h3>
+      <div class="preview-toolbar">
+        <p class="preview-meta" id="preview-meta"></p>
+        <label class="export-option-label" title="เติมเครื่องหมาย - ลงในช่องคะแนนของนักเรียนที่ยังไม่ได้บันทึกคะแนน">
+          <input type="checkbox" id="chk-preview-fill-dash">
+          <span>เติม - ในช่องคนที่ไม่ได้บันทึกคะแนน</span>
+        </label>
+      </div>
+      <div class="preview-table-wrap">
+        <table class="preview-table">
+          <thead id="preview-thead"></thead>
+          <tbody id="preview-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" id="btn-preview-close" class="btn-secondary">ปิดหน้าต่าง</button>
+      <button type="button" id="btn-preview-overwrite" class="btn-primary hidden">บันทึกทับไฟล์เดิม</button>
+      <button type="button" id="btn-preview-download" class="btn-success">ดาวน์โหลด CSV อัปเดต</button>
+    </div>
+  </dialog>
+
   <script>
     (function () {
       'use strict';
 
+      // Storage keys (compatible with existing saved browser data)
       const STORAGE_KEY = 'classroom_score_tracker_v2';
       const CLASSROOMS_KEY = 'classroom_score_tracker_rooms_v1';
       const ROSTER_KEY = 'classroom_score_tracker_roster_v2';
+      const CSV_SHEET_KEY = 'classroom_score_tracker_csv_sheet_v1';
+      const FILL_DASH_KEY = 'classroom_score_tracker_fill_dash_v1';
       const MAX_CLASSROOM_HISTORY = 30;
 
       // DOM Elements — Session Header
@@ -979,6 +1201,15 @@
       const inputRosterFile = document.getElementById('input-roster-file');
       const btnImportRoster = document.getElementById('btn-import-roster');
       const btnClearRoster = document.getElementById('btn-clear-roster');
+
+      // DOM Elements — CSV Target Column Panel
+      const csvColumnPanel = document.getElementById('csv-column-panel');
+      const csvDetectBadge = document.getElementById('csv-detect-badge');
+      const selectTargetColumn = document.getElementById('select-target-column');
+      const newColHeaderWrap = document.getElementById('new-col-header-wrap');
+      const inputNewColHeader = document.getElementById('input-new-col-header');
+      const csvColumnNote = document.getElementById('csv-column-note');
+      const btnCommitNextCol = document.getElementById('btn-commit-next-col');
 
       // DOM Elements — Rapid-Fire
       const inputNickname = document.getElementById('input-nickname');
@@ -1003,7 +1234,13 @@
       // DOM Elements — Table & Global Actions
       const recordsTbody = document.getElementById('records-tbody');
       const tableCountBadge = document.getElementById('table-count-badge');
+      const btnPreviewCsv = document.getElementById('btn-preview-csv');
+      const btnSaveOverwrite = document.getElementById('btn-save-overwrite');
       const btnExportCsv = document.getElementById('btn-export-csv');
+      const exportIncludeMissingWrap = document.getElementById('export-include-missing-wrap');
+      const chkExportAllRoster = document.getElementById('chk-export-all-roster');
+      const fillDashOptionWrap = document.getElementById('fill-dash-option-wrap');
+      const chkFillDashUnscored = document.getElementById('chk-fill-dash-unscored');
       const btnClearAll = document.getElementById('btn-clear-all');
       const autosaveStatus = document.getElementById('autosave-status');
 
@@ -1027,6 +1264,15 @@
       const btnClearCancel = document.getElementById('btn-clear-cancel');
       const btnClearConfirm = document.getElementById('btn-clear-confirm');
 
+      const dialogCsvPreview = document.getElementById('dialog-csv-preview');
+      const previewMeta = document.getElementById('preview-meta');
+      const chkPreviewFillDash = document.getElementById('chk-preview-fill-dash');
+      const previewThead = document.getElementById('preview-thead');
+      const previewTbody = document.getElementById('preview-tbody');
+      const btnPreviewClose = document.getElementById('btn-preview-close');
+      const btnPreviewOverwrite = document.getElementById('btn-preview-overwrite');
+      const btnPreviewDownload = document.getElementById('btn-preview-download');
+
       // Application State
       let state = {
         session: {
@@ -1035,17 +1281,37 @@
           period: '',
           classTime: ''
         },
-        records: [] // Newest first: [{ nickname: string, fullName: string, score: number, savedAt: string }]
+        // Newest first: [{ id, seatNo, nickname, fullName, score, savedAt }]
+        records: []
       };
 
       let classroomHistory = [];
-      let roster = []; // [{ nickname: string, fullName: string }]
-      let rosterByNick = new Map();
+      // Roster items: [{ id, seatNo, nickname, fullName, rowIndex? }]
+      let roster = [];
+      // Full imported CSV table for offline in-place column filling
+      let csvSheet = null;
+      // Optional FileSystemFileHandle (Chrome/Edge desktop) for direct save-in-place
+      let fileHandle = null;
+      // Target column selection state when csvSheet is loaded
+      let targetColConfig = {
+        mode: 'new',        // 'existing' | 'new'
+        colIndex: -1,       // index in csvSheet.headers when mode === 'existing'
+        newHeader: '',      // header title when mode === 'new'
+        userEditedHeader: false,
+        autoDetectReason: ''
+      };
+      // Whether to fill "-" into unscored student cells when saving/downloading CSV
+      let fillDashUnscored = false;
+
+      // Lookup maps supporting duplicate nicknames safely
+      let rosterById = new Map();
+      let rosterByNickList = new Map(); // Map<nameKey, studentObj[]>
+
       let currentSuggestions = [];
       let activeSuggestionIndex = -1;
-      let selectedStudent = null; // { nickname, fullName } when explicitly picked
-      let editingOriginalNick = null;
-      let pendingDeleteNick = null;
+      let selectedStudent = null; // Explicitly picked student object
+      let editingOriginalId = null;
+      let pendingDeleteId = null;
 
       // ---------- Utility Functions ----------
 
@@ -1092,6 +1358,28 @@
         return String(name || '').trim().toLowerCase();
       }
 
+      function makeRosterStudentId(seatNo, nickname, fullName, dupIndex) {
+        return 'roster:' + [seatNo || '', nameKey(nickname), nameKey(fullName), String(dupIndex || 1)].join('|');
+      }
+
+      function makeCustomStudentId(nickname) {
+        return 'custom:' + nameKey(nickname);
+      }
+
+      function formatStudentDisplayLabel(stu) {
+        if (!stu) return '';
+        const seatPart = stu.seatNo ? '#' + stu.seatNo + ' ' : '';
+        const fullPart = stu.fullName && stu.fullName !== stu.nickname ? ' (' + stu.fullName + ')' : '';
+        return seatPart + stu.nickname + fullPart;
+      }
+
+      function findRecordById(id) {
+        if (!id) return null;
+        return state.records.find(function (rec) {
+          return rec.id === id;
+        }) || null;
+      }
+
       function findRecordByNickname(nickname) {
         const key = nameKey(nickname);
         if (!key) return null;
@@ -1104,13 +1392,39 @@
         return (e.key === 'Enter' || e.keyCode === 13) && !e.isComposing;
       }
 
-      // ---------- Thai Fuzzy Matching & Roster Engine ----------
+      function focusScoreButtons() {
+        const firstScoreBtn = scoreButtonsGrid.querySelector('.btn-score-quick');
+        if (firstScoreBtn) firstScoreBtn.focus();
+      }
+
+      // ---------- Thai Fuzzy Matching & Roster Indexing ----------
 
       function rebuildRosterIndex() {
-        rosterByNick = new Map();
+        rosterById = new Map();
+        rosterByNickList = new Map();
+
         for (let i = 0; i < roster.length; i++) {
-          rosterByNick.set(nameKey(roster[i].nickname), roster[i]);
+          const stu = roster[i];
+          rosterById.set(stu.id, stu);
+          const k = nameKey(stu.nickname);
+          if (!rosterByNickList.has(k)) {
+            rosterByNickList.set(k, []);
+          }
+          rosterByNickList.get(k).push(stu);
         }
+      }
+
+      function countDuplicateNicknameGroups() {
+        let groups = 0;
+        rosterByNickList.forEach(function (list) {
+          if (list.length > 1) groups++;
+        });
+        return groups;
+      }
+
+      function isDuplicateNicknameInRoster(nickname) {
+        const list = rosterByNickList.get(nameKey(nickname));
+        return !!(list && list.length > 1);
       }
 
       function normalizeThai(str) {
@@ -1223,7 +1537,8 @@
           const stu = roster[i];
           const nickScore = scoreTextMatch(q, stu.nickname);
           const fullScore = stu.fullName ? Math.round(scoreTextMatch(q, stu.fullName) * 0.94) : 0;
-          const score = nickScore >= fullScore ? nickScore : fullScore;
+          const seatScore = stu.seatNo && q === stu.seatNo ? 98 : 0;
+          const score = Math.max(nickScore, fullScore, seatScore);
           if (score >= 40) {
             matches.push({ student: stu, score: score });
           }
@@ -1231,11 +1546,21 @@
 
         matches.sort(function (a, b) {
           if (b.score !== a.score) return b.score - a.score;
+          const seatA = parseInt(a.student.seatNo, 10);
+          const seatB = parseInt(b.student.seatNo, 10);
+          if (!Number.isNaN(seatA) && !Number.isNaN(seatB) && seatA !== seatB) {
+            return seatA - seatB;
+          }
           return a.student.nickname.localeCompare(b.student.nickname, 'th');
         });
 
-        return matches.slice(0, 5);
+        return matches.slice(0, 8);
       }
+
+      // ---------- Smart CSV Parsing & In-Place Sheet Engine ----------
+
+      const IDENTITY_HEADER_RE = /^(เลขที่|ลำดับ|ที่|seat|seatno|no\.?|number|รหัส|รหัสนักเรียน|id|studentid|ชื่อเล่น|nickname|nick|ชื่อ-นามสกุล|ชื่อ-สกุล|ชื่อนามสกุล|ชื่อจริง|ชื่อสกุล|fullname|full_name|studentname|ชื่อนักเรียน|ชื่อ|firstname|first_name|name|นามสกุล|สกุล|lastname|last_name|surname|ห้อง|ห้องเรียน|ชั้น|class|room|เพศ|gender|sex)$/;
+      const SUMMARY_HEADER_RE = /^(รวม|คะแนนรวม|ผลรวม|ยอดรวม|เฉลี่ย|คะแนนเฉลี่ย|ร้อยละ|เปอร์เซ็นต์|เกรด|ผลการเรียน|หมายเหตุ|สรุป|total|sum|avg|average|percent|grade|remark|remarks|note|notes)$/;
 
       function parseCsvLine(line) {
         const result = [];
@@ -1267,56 +1592,666 @@
         return result;
       }
 
-      function parseRosterCsv(text) {
+      /**
+       * Estimates whether a column contains full names rather than nicknames
+       * based on Thai prefixes, spaces, and average string length.
+       */
+      function estimateFullNameLikelihood(rows, colIdx) {
+        let total = 0;
+        let prefixOrSpaceCount = 0;
+        let totalLen = 0;
+        const prefixRe = /^(ด\.ช\.|ด\.ญ\.|เด็กชาย|เด็กหญิง|นาย|นางสาว|น\.ส\.|นาง)/;
+        const limit = Math.min(rows.length, 30);
+
+        for (let i = 0; i < limit; i++) {
+          const val = (rows[i][colIdx] || '').trim();
+          if (!val) continue;
+          total++;
+          totalLen += val.length;
+          if (prefixRe.test(val) || /\s+/.test(val)) {
+            prefixOrSpaceCount++;
+          }
+        }
+        if (total === 0) return 0;
+        const avgLen = totalLen / total;
+        return (prefixOrSpaceCount / total) * 100 + avgLen * 2;
+      }
+
+      /**
+       * Parses an uploaded CSV into:
+       *  1) rosterItems (supporting duplicate nicknames safely via unique IDs)
+       *  2) full csvSheet preserving every original header, row, and cell
+       */
+      function parseCsvSheet(text, fileName) {
         const clean = String(text || '').replace(/^\uFEFF/, '');
         const lines = clean.split(/\r?\n/).filter(function (l) {
           return l.trim() !== '';
         });
-        if (lines.length === 0) return [];
+        if (lines.length === 0) return null;
 
-        const items = [];
-        const seen = new Set();
+        const rawRows = lines.map(parseCsvLine).filter(function (cols) {
+          return cols.some(function (c) { return c !== ''; });
+        });
+        if (rawRows.length === 0) return null;
 
-        for (let i = 0; i < lines.length; i++) {
-          const cols = parseCsvLine(lines[i]);
-          if (cols.length === 0) continue;
+        let startRow = 0;
+        let seatIdx = -1;
+        let nickIdx = -1;
+        let fullIdx = -1;
+        let firstNameIdx = -1;
+        let lastNameIdx = -1;
 
-          if (i === 0) {
-            const firstCol = cols[0].toLowerCase();
-            if (/^(เลขที่|ลำดับ|seat|no\.?|id|ชื่อเล่น|ชื่อ|name|nickname)$/.test(firstCol)) {
-              continue;
+        // 1. Check if first row is a header row and detect column roles
+        const firstRow = rawRows[0];
+        let matchedHeaders = 0;
+
+        for (let c = 0; c < firstRow.length; c++) {
+          const h = firstRow[c].toLowerCase().replace(/\s+/g, '');
+          if (/^(เลขที่|ลำดับ|ที่|seat|seatno|no\.?|number)$/.test(h)) {
+            seatIdx = c;
+            matchedHeaders++;
+          } else if (/^(ชื่อเล่น|nickname|nick)$/.test(h)) {
+            nickIdx = c;
+            matchedHeaders++;
+          } else if (/^(ชื่อ-นามสกุล|ชื่อ-สกุล|ชื่อนามสกุล|ชื่อจริง|ชื่อสกุล|fullname|full_name|studentname|ชื่อนักเรียน)$/.test(h)) {
+            fullIdx = c;
+            matchedHeaders++;
+          } else if (/^(ชื่อ|firstname|first_name|name)$/.test(h)) {
+            firstNameIdx = c;
+            matchedHeaders++;
+          } else if (/^(นามสกุล|สกุล|lastname|last_name|surname)$/.test(h)) {
+            lastNameIdx = c;
+            matchedHeaders++;
+          } else if (IDENTITY_HEADER_RE.test(h) || SUMMARY_HEADER_RE.test(h)) {
+            matchedHeaders++;
+          }
+        }
+
+        const hasHeader = matchedHeaders > 0;
+        if (hasHeader) {
+          startRow = 1;
+          if (nickIdx === -1 && fullIdx === -1 && firstNameIdx !== -1 && lastNameIdx === -1) {
+            nickIdx = firstNameIdx;
+            firstNameIdx = -1;
+          }
+        }
+
+        const dataRowsRaw = rawRows.slice(startRow);
+        if (dataRowsRaw.length === 0) return null;
+
+        // 2. Normalize column count and trim completely empty trailing phantom columns
+        let maxCols = hasHeader ? firstRow.length : 0;
+        for (let i = 0; i < dataRowsRaw.length; i++) {
+          if (dataRowsRaw[i].length > maxCols) maxCols = dataRowsRaw[i].length;
+        }
+
+        while (maxCols > 1) {
+          const lastIdx = maxCols - 1;
+          const headerEmpty = !hasHeader || !(firstRow[lastIdx] || '').trim();
+          const allCellsEmpty = dataRowsRaw.every(function (r) {
+            return !(r[lastIdx] || '').trim();
+          });
+          if (headerEmpty && allCellsEmpty) {
+            maxCols--;
+          } else {
+            break;
+          }
+        }
+
+        // 3. If no header mapping was found, infer identity columns intelligently
+        if (nickIdx === -1 && fullIdx === -1 && firstNameIdx === -1) {
+          if (maxCols === 1) {
+            nickIdx = 0;
+          } else {
+            let numericCol0 = 0;
+            for (let i = 0; i < dataRowsRaw.length; i++) {
+              if (/^\d+$/.test((dataRowsRaw[i][0] || '').trim())) numericCol0++;
+            }
+            const hasSeatCol = numericCol0 / dataRowsRaw.length >= 0.7;
+            const textCols = [];
+            for (let c = hasSeatCol ? 1 : 0; c < maxCols; c++) {
+              textCols.push(c);
+            }
+            if (hasSeatCol) seatIdx = 0;
+
+            if (textCols.length === 1) {
+              nickIdx = textCols[0];
+            } else if (textCols.length >= 2) {
+              const colA = textCols[0];
+              const colB = textCols[1];
+              const scoreA = estimateFullNameLikelihood(dataRowsRaw, colA);
+              const scoreB = estimateFullNameLikelihood(dataRowsRaw, colB);
+              if (scoreA > scoreB + 5) {
+                fullIdx = colA;
+                nickIdx = colB;
+              } else {
+                nickIdx = colA;
+                fullIdx = colB;
+              }
             }
           }
+        }
 
-          let nickname = '';
-          let fullName = '';
-
-          if (cols.length === 1) {
-            nickname = cols[0];
-          } else if (/^\d+$/.test(cols[0])) {
-            // Supports CSVs with leading seat number column (e.g. เลขที่,ชื่อเล่น,ชื่อ-นามสกุล)
-            nickname = cols[1] || '';
-            fullName = cols[2] || '';
+        // 4. Build normalized headers array
+        const headers = [];
+        for (let c = 0; c < maxCols; c++) {
+          if (hasHeader) {
+            headers.push((firstRow[c] || '').trim());
           } else {
-            nickname = cols[0] || '';
-            fullName = cols[1] || '';
+            if (c === seatIdx) headers.push('เลขที่');
+            else if (c === nickIdx) headers.push('ชื่อเล่น');
+            else if (c === fullIdx) headers.push('ชื่อ-นามสกุล');
+            else if (c === firstNameIdx) headers.push('ชื่อ');
+            else if (c === lastNameIdx) headers.push('นามสกุล');
+            else headers.push('คอลัมน์ ' + (c + 1));
+          }
+        }
+
+        // 5. Classify identity columns vs summary columns vs score columns
+        const metaColSet = new Set();
+        [seatIdx, nickIdx, fullIdx, firstNameIdx, lastNameIdx].forEach(function (idx) {
+          if (idx >= 0) metaColSet.add(idx);
+        });
+
+        const summaryColIndices = [];
+        for (let c = 0; c < headers.length; c++) {
+          const h = headers[c].toLowerCase().replace(/\s+/g, '');
+          if (IDENTITY_HEADER_RE.test(h)) {
+            metaColSet.add(c);
+          } else if (SUMMARY_HEADER_RE.test(h)) {
+            summaryColIndices.push(c);
+          }
+        }
+
+        // 6. Build normalized rows & student roster entries linked by rowIndex
+        const rows = [];
+        const items = [];
+        const baseSignatureCounts = new Map();
+
+        for (let i = 0; i < dataRowsRaw.length; i++) {
+          const src = dataRowsRaw[i];
+          const normRow = new Array(maxCols);
+          for (let c = 0; c < maxCols; c++) {
+            normRow[c] = (src[c] || '').trim();
           }
 
-          nickname = (nickname || fullName).trim();
-          fullName = fullName.trim();
+          const seatNo = seatIdx >= 0 ? normRow[seatIdx] : '';
+
+          let fullName = '';
+          if (fullIdx >= 0) {
+            fullName = normRow[fullIdx];
+          } else if (firstNameIdx >= 0 || lastNameIdx >= 0) {
+            const fn = firstNameIdx >= 0 ? normRow[firstNameIdx] : '';
+            const ln = lastNameIdx >= 0 ? normRow[lastNameIdx] : '';
+            fullName = (fn + ' ' + ln).trim();
+          }
+
+          let nickname = nickIdx >= 0 ? normRow[nickIdx] : '';
+          if (!nickname && fullName) {
+            nickname = fullName;
+          }
+
+          const rowIndex = rows.length;
+          rows.push(normRow);
+
           if (!nickname) continue;
 
-          const key = nameKey(nickname);
-          if (seen.has(key)) continue;
-          seen.add(key);
+          const sig = seatNo + '|' + nameKey(nickname) + '|' + nameKey(fullName);
+          const dupIndex = (baseSignatureCounts.get(sig) || 0) + 1;
+          baseSignatureCounts.set(sig, dupIndex);
 
           items.push({
+            id: makeRosterStudentId(seatNo, nickname, fullName, dupIndex),
+            seatNo: seatNo,
             nickname: nickname,
-            fullName: fullName
+            fullName: fullName,
+            rowIndex: rowIndex
           });
         }
 
-        return items;
+        if (items.length === 0) return null;
+
+        return {
+          rosterItems: items,
+          sheet: {
+            fileName: fileName || 'scores.csv',
+            headers: headers,
+            rows: rows,
+            metaColIndices: Array.from(metaColSet),
+            summaryColIndices: summaryColIndices,
+            seatIdx: seatIdx,
+            nickIdx: nickIdx,
+            fullIdx: fullIdx,
+            firstNameIdx: firstNameIdx,
+            lastNameIdx: lastNameIdx
+          }
+        };
+      }
+
+      /**
+       * Analyzes candidate score columns in csvSheet:
+       *  - Counts filled cells per column
+       *  - Detects the first completely empty score column automatically
+       *  - Or chooses to insert/append a new column if all score columns already contain values
+       */
+      function getScoreColumnCandidates(sheet) {
+        if (!sheet) return [];
+        const metaSet = new Set(sheet.metaColIndices || []);
+        const summarySet = new Set(sheet.summaryColIndices || []);
+        const candidates = [];
+
+        for (let c = 0; c < sheet.headers.length; c++) {
+          if (metaSet.has(c) || summarySet.has(c)) continue;
+          let filledCount = 0;
+          for (let r = 0; r < sheet.rows.length; r++) {
+            if ((sheet.rows[r][c] || '').trim() !== '') {
+              filledCount++;
+            }
+          }
+          candidates.push({
+            colIndex: c,
+            header: sheet.headers[c] || ('คอลัมน์ ' + (c + 1)),
+            filledCount: filledCount,
+            totalRows: sheet.rows.length
+          });
+        }
+        return candidates;
+      }
+
+      function getInsertPositionForNewColumn(sheet) {
+        if (!sheet) return 0;
+        const summaryCols = sheet.summaryColIndices || [];
+        if (summaryCols.length > 0) {
+          return Math.min.apply(null, summaryCols);
+        }
+        return sheet.headers.length;
+      }
+
+      function computeDefaultNewColumnHeader(sheet) {
+        const candidates = getScoreColumnCandidates(sheet);
+        if (candidates.length > 0) {
+          const lastHeader = candidates[candidates.length - 1].header;
+          const m = lastHeader.match(/^(ครั้งที่|ช่องที่|สัปดาห์ที่|งานที่|คาบที่|Score|Quiz|Week)\s*(\d+)$/i);
+          if (m) {
+            return m[1] + ' ' + (parseInt(m[2], 10) + 1);
+          }
+        }
+        const dateVal = state.session.date || getTodayLocalISO();
+        const periodVal = (state.session.period || '').trim();
+        return periodVal ? (dateVal + ' (' + periodVal + ')') : dateVal;
+      }
+
+      function autoDetectTargetColumn(sheet) {
+        if (!sheet) return;
+        const candidates = getScoreColumnCandidates(sheet);
+        const firstEmpty = candidates.find(function (c) {
+          return c.filledCount === 0;
+        });
+
+        const filledCols = candidates.filter(function (c) {
+          return c.filledCount > 0;
+        });
+
+        targetColConfig.newHeader = computeDefaultNewColumnHeader(sheet);
+        targetColConfig.userEditedHeader = false;
+
+        if (firstEmpty) {
+          targetColConfig.mode = 'existing';
+          targetColConfig.colIndex = firstEmpty.colIndex;
+          if (filledCols.length > 0) {
+            const lastFilled = filledCols[filledCols.length - 1];
+            targetColConfig.autoDetectReason =
+              'ตรวจพบคอลัมน์ "' + lastFilled.header + '" มีข้อมูลแล้ว (' + lastFilled.filledCount +
+              ' คน) → เลือกเติมลงคอลัมน์ว่างถัดไป "' + firstEmpty.header + '" ให้อัตโนมัติ';
+          } else {
+            targetColConfig.autoDetectReason =
+              'ตรวจพบคอลัมน์ว่าง "' + firstEmpty.header + '" → เลือกเติมลงคอลัมน์นี้ให้อัตโนมัติ';
+          }
+        } else {
+          targetColConfig.mode = 'new';
+          targetColConfig.colIndex = -1;
+          const insertPos = getInsertPositionForNewColumn(sheet);
+          const beforeSummaryNote =
+            insertPos < sheet.headers.length
+              ? ' (แทรกก่อนคอลัมน์ "' + sheet.headers[insertPos] + '")'
+              : ' (ต่อท้ายขวาสุด)';
+          if (filledCols.length > 0) {
+            targetColConfig.autoDetectReason =
+              'คอลัมน์คะแนนเดิมมีข้อมูลครบทั้ง ' + filledCols.length +
+              ' คอลัมน์แล้ว → เพิ่มคอลัมน์ใหม่ให้อัตโนมัติ' + beforeSummaryNote;
+          } else {
+            targetColConfig.autoDetectReason =
+              'ไฟล์นี้ยังไม่มีคอลัมน์คะแนน → เพิ่มคอลัมน์ใหม่ให้อัตโนมัติ' + beforeSummaryNote;
+          }
+        }
+      }
+
+      function saveCsvSheet() {
+        try {
+          if (csvSheet) {
+            localStorage.setItem(CSV_SHEET_KEY, JSON.stringify({
+              sheet: csvSheet,
+              targetColConfig: targetColConfig
+            }));
+          } else {
+            localStorage.removeItem(CSV_SHEET_KEY);
+          }
+        } catch (err) {
+          // Ignore storage quota errors (sheet remains active in memory)
+        }
+      }
+
+      function saveFillDashOption() {
+        try {
+          localStorage.setItem(FILL_DASH_KEY, fillDashUnscored ? '1' : '0');
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function syncFillDashCheckboxes() {
+        chkFillDashUnscored.checked = fillDashUnscored;
+        chkPreviewFillDash.checked = fillDashUnscored;
+      }
+
+      function renderCsvColumnPanel() {
+        if (!csvSheet) {
+          csvColumnPanel.classList.add('hidden');
+          btnPreviewCsv.classList.add('hidden');
+          btnSaveOverwrite.classList.add('hidden');
+          btnPreviewOverwrite.classList.add('hidden');
+          btnExportCsv.textContent = 'Export CSV';
+          return;
+        }
+
+        csvColumnPanel.classList.remove('hidden');
+        btnPreviewCsv.classList.remove('hidden');
+        btnExportCsv.textContent = 'ดาวน์โหลด CSV อัปเดต';
+
+        const hasDirectSave = !!fileHandle;
+        btnSaveOverwrite.classList.toggle('hidden', !hasDirectSave);
+        btnPreviewOverwrite.classList.toggle('hidden', !hasDirectSave);
+
+        csvDetectBadge.textContent = targetColConfig.autoDetectReason || ('พร้อมเติมคะแนนลงไฟล์: ' + csvSheet.fileName);
+
+        const candidates = getScoreColumnCandidates(csvSheet);
+        selectTargetColumn.textContent = '';
+
+        let firstEmptyIdx = -1;
+        for (let i = 0; i < candidates.length; i++) {
+          if (candidates[i].filledCount === 0) {
+            firstEmptyIdx = candidates[i].colIndex;
+            break;
+          }
+        }
+
+        for (let i = 0; i < candidates.length; i++) {
+          const c = candidates[i];
+          const opt = document.createElement('option');
+          opt.value = 'col:' + c.colIndex;
+          if (c.filledCount === 0) {
+            opt.textContent = c.header + (c.colIndex === firstEmptyIdx ? ' (ว่าง — แนะนำ)' : ' (ว่าง)');
+          } else {
+            opt.textContent = c.header + ' (มีคะแนนแล้ว ' + c.filledCount + '/' + c.totalRows + ' คน)';
+          }
+          selectTargetColumn.appendChild(opt);
+        }
+
+        const insertPos = getInsertPositionForNewColumn(csvSheet);
+        const newOpt = document.createElement('option');
+        newOpt.value = 'new';
+        newOpt.textContent =
+          insertPos < csvSheet.headers.length
+            ? '+ เพิ่มคอลัมน์ใหม่ (แทรกก่อน "' + csvSheet.headers[insertPos] + '")'
+            : '+ เพิ่มคอลัมน์ใหม่ (ต่อท้ายขวาสุด)';
+        selectTargetColumn.appendChild(newOpt);
+
+        if (targetColConfig.mode === 'existing' && targetColConfig.colIndex >= 0 && targetColConfig.colIndex < csvSheet.headers.length) {
+          selectTargetColumn.value = 'col:' + targetColConfig.colIndex;
+          newColHeaderWrap.classList.add('hidden');
+        } else {
+          targetColConfig.mode = 'new';
+          selectTargetColumn.value = 'new';
+          newColHeaderWrap.classList.remove('hidden');
+          inputNewColHeader.value = targetColConfig.newHeader || computeDefaultNewColumnHeader(csvSheet);
+        }
+
+        csvColumnNote.classList.remove('is-warn');
+        const dashSuffix = fillDashUnscored ? ' • นักเรียนที่ไม่ได้บันทึกคะแนนจะถูกเติม "-"' : '';
+        if (targetColConfig.mode === 'existing') {
+          const picked = candidates.find(function (c) { return c.colIndex === targetColConfig.colIndex; });
+          if (picked && picked.filledCount > 0) {
+            csvColumnNote.textContent =
+              'หมายเหตุ: คอลัมน์ "' + picked.header + '" มีข้อมูลเดิมอยู่แล้ว ' + picked.filledCount +
+              ' คน ระบบจะอัปเดตเฉพาะนักเรียนที่คุณให้คะแนนในคาบนี้ ส่วนคนอื่นจะคงคะแนนเดิมไว้ครบถ้วน' +
+              (fillDashUnscored ? ' (และเติม "-" เฉพาะช่องที่ยังว่าง)' : '');
+            csvColumnNote.classList.add('is-warn');
+          } else if (picked) {
+            csvColumnNote.textContent =
+              'ข้อมูลเดิมทุกคอลัมน์ในไฟล์ "' + csvSheet.fileName + '" จะถูกเก็บไว้ครบ และเติมคะแนนคาบนี้ลงคอลัมน์ "' +
+              picked.header + '"' + dashSuffix;
+          }
+        } else {
+          const headerTitle = (targetColConfig.newHeader || '').trim() || computeDefaultNewColumnHeader(csvSheet);
+          csvColumnNote.textContent =
+            'ข้อมูลเดิมทุกคอลัมน์ในไฟล์ "' + csvSheet.fileName + '" จะถูกเก็บไว้ครบ และเพิ่มคอลัมน์ "' +
+            headerTitle + '" ให้โดยอัตโนมัติ' + dashSuffix;
+        }
+
+        btnCommitNextCol.disabled = state.records.length === 0 && !fillDashUnscored;
+        btnSaveOverwrite.disabled = !fileHandle || (state.records.length === 0 && !fillDashUnscored);
+      }
+
+      /**
+       * Merges current session records into a fresh copy of csvSheet without mutating csvSheet.
+       * Optionally fills "-" into empty target cells for roster students without a recorded score.
+       */
+      function buildMergedCsvData() {
+        if (!csvSheet) return null;
+
+        const headers = csvSheet.headers.slice();
+        const rows = csvSheet.rows.map(function (r) { return r.slice(); });
+        const originalRowCount = rows.length;
+        let targetColIdx = -1;
+
+        if (targetColConfig.mode === 'existing' && targetColConfig.colIndex >= 0 && targetColConfig.colIndex < headers.length) {
+          targetColIdx = targetColConfig.colIndex;
+        } else {
+          const headerTitle = (targetColConfig.newHeader || '').trim() || computeDefaultNewColumnHeader(csvSheet);
+          const insertPos = getInsertPositionForNewColumn(csvSheet);
+          headers.splice(insertPos, 0, headerTitle);
+          for (let r = 0; r < rows.length; r++) {
+            rows[r].splice(insertPos, 0, '');
+          }
+          targetColIdx = insertPos;
+        }
+
+        function shiftIdx(origIdx) {
+          if (origIdx < 0) return -1;
+          if (targetColConfig.mode === 'new' && origIdx >= targetColIdx) {
+            return origIdx + 1;
+          }
+          return origIdx;
+        }
+
+        let updatedCount = 0;
+        let appendedCount = 0;
+        let dashFilledCount = 0;
+        const scoredRowIndices = new Set();
+        const dashRowIndices = new Set();
+        const appendedRowIndices = new Set();
+
+        for (let i = 0; i < state.records.length; i++) {
+          const rec = state.records[i];
+          const stu = rosterById.get(rec.id);
+
+          if (stu && typeof stu.rowIndex === 'number' && stu.rowIndex >= 0 && stu.rowIndex < originalRowCount) {
+            rows[stu.rowIndex][targetColIdx] = formatScore(rec.score);
+            scoredRowIndices.add(stu.rowIndex);
+            updatedCount++;
+          } else {
+            const newRow = new Array(headers.length).fill('');
+            const sIdx = shiftIdx(csvSheet.seatIdx);
+            const nIdx = shiftIdx(csvSheet.nickIdx);
+            const fIdx = shiftIdx(csvSheet.fullIdx);
+            const fnIdx = shiftIdx(csvSheet.firstNameIdx);
+            if (sIdx >= 0 && rec.seatNo) newRow[sIdx] = rec.seatNo;
+            if (nIdx >= 0) newRow[nIdx] = rec.nickname;
+            if (fIdx >= 0 && rec.fullName) newRow[fIdx] = rec.fullName;
+            else if (fnIdx >= 0 && rec.fullName) newRow[fnIdx] = rec.fullName;
+            else if (nIdx < 0 && fIdx >= 0) newRow[fIdx] = rec.nickname;
+            newRow[targetColIdx] = formatScore(rec.score);
+            appendedRowIndices.add(rows.length);
+            rows.push(newRow);
+            appendedCount++;
+          }
+        }
+
+        // Fill "-" for unscored roster students if option is enabled (preserving any pre-existing values)
+        if (fillDashUnscored) {
+          for (let i = 0; i < roster.length; i++) {
+            const stu = roster[i];
+            if (typeof stu.rowIndex !== 'number' || stu.rowIndex < 0 || stu.rowIndex >= originalRowCount) continue;
+            if (scoredRowIndices.has(stu.rowIndex)) continue;
+            if ((rows[stu.rowIndex][targetColIdx] || '').trim() === '') {
+              rows[stu.rowIndex][targetColIdx] = '-';
+              dashRowIndices.add(stu.rowIndex);
+              dashFilledCount++;
+            }
+          }
+        }
+
+        return {
+          headers: headers,
+          rows: rows,
+          targetColIdx: targetColIdx,
+          targetHeader: headers[targetColIdx] || ('คอลัมน์ ' + (targetColIdx + 1)),
+          updatedCount: updatedCount,
+          appendedCount: appendedCount,
+          dashFilledCount: dashFilledCount,
+          dashRowIndices: dashRowIndices,
+          appendedRowIndices: appendedRowIndices
+        };
+      }
+
+      function serializeCsvMatrix(headers, rows) {
+        const lines = [headers.map(escapeCsvField).join(',')];
+        for (let i = 0; i < rows.length; i++) {
+          lines.push(rows[i].map(escapeCsvField).join(','));
+        }
+        return '\uFEFF' + lines.join('\r\n');
+      }
+
+      function renderCsvPreviewDialog() {
+        const merged = buildMergedCsvData();
+        if (!merged) return;
+
+        syncFillDashCheckboxes();
+
+        previewMeta.textContent =
+          'ไฟล์: ' + csvSheet.fileName + ' • คอลัมน์ที่กำลังเติม: "' + merged.targetHeader + '"' +
+          ' • เติมคะแนนแล้ว ' + merged.updatedCount + ' คน' +
+          (merged.dashFilledCount > 0 ? ' • เติม "-" ให้ ' + merged.dashFilledCount + ' คน' : '') +
+          (merged.appendedCount > 0 ? ' (+ เพิ่มแถวคนนอกรายชื่อ ' + merged.appendedCount + ' คน)' : '');
+
+        previewThead.textContent = '';
+        const headTr = document.createElement('tr');
+        for (let c = 0; c < merged.headers.length; c++) {
+          const th = document.createElement('th');
+          th.textContent = merged.headers[c] || ('คอลัมน์ ' + (c + 1));
+          if (c === merged.targetColIdx) th.className = 'is-target-col';
+          headTr.appendChild(th);
+        }
+        previewThead.appendChild(headTr);
+
+        previewTbody.textContent = '';
+        const frag = document.createDocumentFragment();
+        for (let r = 0; r < merged.rows.length; r++) {
+          const tr = document.createElement('tr');
+          const isNewRow = merged.appendedRowIndices.has(r);
+          const isDashRow = merged.dashRowIndices.has(r);
+          for (let c = 0; c < merged.headers.length; c++) {
+            const td = document.createElement('td');
+            td.textContent = merged.rows[r][c] || '';
+            if (c === merged.targetColIdx) {
+              td.className = isDashRow ? 'is-dash-cell' : 'is-target-col';
+            } else if (isNewRow) {
+              td.className = 'is-new-row-cell';
+            }
+            tr.appendChild(td);
+          }
+          frag.appendChild(tr);
+        }
+        previewTbody.appendChild(frag);
+        if (!dialogCsvPreview.open) {
+          dialogCsvPreview.showModal();
+        }
+      }
+
+      /**
+       * Writes updated CSV directly back to the linked local file (Chrome/Edge File System Access API).
+       */
+      async function saveOverwriteCsvFile() {
+        if (!csvSheet || !fileHandle) return;
+        const merged = buildMergedCsvData();
+        if (!merged) return;
+
+        try {
+          const csvContent = serializeCsvMatrix(merged.headers, merged.rows);
+          const writable = await fileHandle.createWritable();
+          await writable.write(csvContent);
+          await writable.close();
+
+          rapidStatus.textContent =
+            'บันทึกทับไฟล์ "' + csvSheet.fileName + '" เรียบร้อยแล้ว (คอลัมน์ "' +
+            merged.targetHeader + '" • ' + (merged.updatedCount + merged.appendedCount) + ' คน' +
+            (merged.dashFilledCount > 0 ? ', เติม "-" ' + merged.dashFilledCount + ' คน' : '') + ')';
+          rapidStatus.classList.add('is-saved');
+          autosaveStatus.textContent = 'บันทึกทับไฟล์ ' + csvSheet.fileName + ' ล่าสุด ' + getCurrentTimeHMS();
+        } catch (err) {
+          showRapidError('ไม่สามารถบันทึกทับไฟล์เดิมได้ กรุณาใช้ปุ่ม "ดาวน์โหลด CSV อัปเดต" แทน');
+        }
+      }
+
+      /**
+       * Commits current session scores into csvSheet in localStorage, clears session records,
+       * and auto-advances to the next empty column for the next class period offline.
+       */
+      function commitSessionToSheetAndAdvance() {
+        if (!csvSheet || (state.records.length === 0 && !fillDashUnscored)) return;
+        const merged = buildMergedCsvData();
+        if (!merged) return;
+
+        const serialized = serializeCsvMatrix(merged.headers, merged.rows);
+        const reparsed = parseCsvSheet(serialized, csvSheet.fileName);
+        if (!reparsed) return;
+
+        csvSheet = reparsed.sheet;
+        roster = reparsed.rosterItems;
+        rebuildRosterIndex();
+        saveRoster();
+
+        state.records = [];
+        saveState();
+
+        autoDetectTargetColumn(csvSheet);
+        saveCsvSheet();
+
+        selectedStudent = null;
+        inputNickname.value = '';
+        hideSuggestions();
+        clearRapidError();
+
+        renderRosterUI();
+        renderCsvColumnPanel();
+        renderAll();
+
+        rapidStatus.textContent =
+          'เก็บคะแนนลงคอลัมน์ "' + merged.targetHeader + '" ในชีตแล้ว' +
+          (merged.dashFilledCount > 0 ? ' (เติม "-" ' + merged.dashFilledCount + ' คน)' : '') +
+          ' — พร้อมเริ่มเก็บคะแนนคอลัมน์ถัดไปทันที';
+        rapidStatus.classList.add('is-saved');
+        inputNickname.focus();
       }
 
       function saveRoster() {
@@ -1329,15 +2264,29 @@
 
       function renderRosterUI() {
         if (roster.length === 0) {
-          rosterInfo.textContent = 'ยังไม่มีรายชื่อนักเรียน (นำเข้า CSV เพื่อเดาชื่อเล่นอัตโนมัติ)';
+          rosterInfo.textContent = 'ยังไม่มีรายชื่อนักเรียน (เปิดไฟล์ CSV เพื่อเดาชื่อและเติมคะแนนลงไฟล์โดยตรง)';
           rosterInfo.classList.remove('has-roster');
           btnClearRoster.classList.add('hidden');
+          exportIncludeMissingWrap.classList.add('hidden');
+          fillDashOptionWrap.classList.add('hidden');
         } else {
-          rosterInfo.textContent = 'โหลดรายชื่อแล้ว ' + roster.length + ' คน (พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ได้ทันที)';
+          const dupGroups = countDuplicateNicknameGroups();
+          const dupNote = dupGroups > 0
+            ? ' • พบชื่อเล่นซ้ำ ' + dupGroups + ' ชื่อ'
+            : '';
+          const fileNote = csvSheet ? 'จากไฟล์ "' + csvSheet.fileName + '" • ' : '';
+          rosterInfo.textContent =
+            fileNote + 'โหลดรายชื่อแล้ว ' + roster.length + ' คน' + dupNote;
           rosterInfo.classList.add('has-roster');
           btnClearRoster.classList.remove('hidden');
+          exportIncludeMissingWrap.classList.toggle('hidden', !!csvSheet);
+          fillDashOptionWrap.classList.remove('hidden');
         }
+        syncFillDashCheckboxes();
+        renderCsvColumnPanel();
       }
+
+      // ---------- Autocomplete & Target Resolution ----------
 
       function hideSuggestions() {
         currentSuggestions = [];
@@ -1370,7 +2319,13 @@
 
           const primary = document.createElement('span');
           primary.className = 'suggestion-primary';
-          primary.textContent = stu.nickname;
+          if (stu.seatNo) {
+            const seatSpan = document.createElement('span');
+            seatSpan.className = 'seat-pill';
+            seatSpan.textContent = '#' + stu.seatNo;
+            primary.appendChild(seatSpan);
+          }
+          primary.appendChild(document.createTextNode(stu.nickname));
           main.appendChild(primary);
 
           if (stu.fullName && stu.fullName !== stu.nickname) {
@@ -1404,26 +2359,47 @@
         }
       }
 
+      /**
+       * Resolves which student will receive the score:
+       *  1) Explicitly selected student (from dropdown click, Enter, or missing chip) -> return it.
+       *  2) Exact nickname match in roster:
+       *       - Unique match -> return it.
+       *       - Multiple students share this exact nickname -> return { ambiguous: true, matches }.
+       *  3) Unlisted student -> return custom student object (never silently hijack a fuzzy match!).
+       */
       function resolveTargetStudent() {
-        if (selectedStudent) return selectedStudent;
-
-        const raw = inputNickname.value.trim();
-        if (!raw) return null;
-
-        const exact = rosterByNick.get(nameKey(raw));
-        if (exact) return exact;
-
-        if (currentSuggestions.length > 0) {
-          const idx = activeSuggestionIndex >= 0 ? activeSuggestionIndex : 0;
-          return currentSuggestions[idx].student;
+        if (selectedStudent) {
+          return { status: 'ready', student: selectedStudent, isRoster: rosterById.has(selectedStudent.id) };
         }
 
-        return { nickname: raw, fullName: '' };
+        const raw = inputNickname.value.trim();
+        if (!raw) return { status: 'empty', student: null };
+
+        const exactMatches = rosterByNickList.get(nameKey(raw)) || [];
+        if (exactMatches.length === 1) {
+          return { status: 'ready', student: exactMatches[0], isRoster: true };
+        }
+        if (exactMatches.length > 1) {
+          return { status: 'ambiguous', student: null, matches: exactMatches };
+        }
+
+        // Unlisted name: treat as new custom entry so fuzzy matches do not accidentally overwrite another student
+        return {
+          status: 'ready',
+          student: {
+            id: makeCustomStudentId(raw),
+            seatNo: '',
+            nickname: raw,
+            fullName: ''
+          },
+          isRoster: false
+        };
       }
 
       function updateMatchedAndDuplicateUI() {
-        const target = resolveTargetStudent();
-        if (!target) {
+        const res = resolveTargetStudent();
+
+        if (res.status === 'empty') {
           matchedStudentHint.textContent = '';
           matchedStudentHint.classList.add('hidden');
           duplicateWarning.textContent = '';
@@ -1432,21 +2408,38 @@
           return;
         }
 
-        if (selectedStudent || rosterByNick.has(nameKey(target.nickname))) {
+        if (res.status === 'ambiguous') {
+          matchedStudentHint.textContent = '';
+          matchedStudentHint.classList.add('hidden');
+          duplicateWarning.textContent =
+            'พบนักเรียนชื่อเล่นซ้ำ ' + res.matches.length +
+            ' คน กรุณาเลือกรายชื่อที่ต้องการจากรายการแนะนำก่อนกดคะแนน';
+          duplicateWarning.classList.remove('hidden');
+          inputNickname.classList.add('input-warning');
+          return;
+        }
+
+        const target = res.student;
+        if (res.isRoster) {
           matchedStudentHint.textContent =
-            'เลือกนักเรียน: ' + target.nickname +
-            (target.fullName && target.fullName !== target.nickname ? ' (' + target.fullName + ')' : '') +
-            ' — กดคะแนน 1–5 ด้านบนเพื่อบันทึก';
+            'เลือกนักเรียน: ' + formatStudentDisplayLabel(target) + ' — กดคะแนน 0–5 เพื่อบันทึกทันที';
+          matchedStudentHint.classList.remove('hidden');
+        } else if (roster.length > 0 && currentSuggestions.length > 0) {
+          const topStu = currentSuggestions[0].student;
+          matchedStudentHint.textContent =
+            'พิมพ์นอกรายชื่อ: "' + target.nickname + '" (หากหมายถึง ' +
+            formatStudentDisplayLabel(topStu) + ' ให้กด Enter หรือคลิกเลือกรายการแนะนำก่อน)';
           matchedStudentHint.classList.remove('hidden');
         } else {
           matchedStudentHint.textContent = '';
           matchedStudentHint.classList.add('hidden');
         }
 
-        const existing = findRecordByNickname(target.nickname);
+        const existing = findRecordById(target.id);
         if (existing) {
           duplicateWarning.textContent =
-            target.nickname + ' มีคะแนนเดิมแล้ว (' + formatScore(existing.score) + ' คะแนน) กดคะแนนเพื่อทับค่าเดิม';
+            formatStudentDisplayLabel(target) + ' มีคะแนนเดิมแล้ว (' + formatScore(existing.score) +
+            ' คะแนน) กดคะแนนเพื่อทับค่าเดิม';
           duplicateWarning.classList.remove('hidden');
           inputNickname.classList.add('input-warning');
         } else {
@@ -1464,6 +2457,8 @@
         hideSuggestions();
         clearRapidError();
         updateMatchedAndDuplicateUI();
+        // Move focus to score buttons so pressing 1-5 on keyboard saves immediately
+        focusScoreButtons();
       }
 
       // ---------- Storage Functions ----------
@@ -1478,6 +2473,61 @@
       }
 
       function loadState() {
+        // 1. Load saved CSV sheet first
+        try {
+          const rawSheet = localStorage.getItem(CSV_SHEET_KEY);
+          if (rawSheet) {
+            const parsedSheetData = JSON.parse(rawSheet);
+            if (parsedSheetData && parsedSheetData.sheet && Array.isArray(parsedSheetData.sheet.headers)) {
+              csvSheet = parsedSheetData.sheet;
+              if (parsedSheetData.targetColConfig) {
+                targetColConfig = Object.assign(targetColConfig, parsedSheetData.targetColConfig);
+              }
+            }
+          }
+        } catch (err) {
+          csvSheet = null;
+        }
+
+        // 2. Load saved roster
+        try {
+          const rawRoster = localStorage.getItem(ROSTER_KEY);
+          if (rawRoster) {
+            const parsedRoster = JSON.parse(rawRoster);
+            if (Array.isArray(parsedRoster)) {
+              const sigCounts = new Map();
+              roster = [];
+              for (let i = 0; i < parsedRoster.length; i++) {
+                const item = parsedRoster[i];
+                if (!item || typeof item.nickname !== 'string' || !item.nickname.trim()) continue;
+                const seatNo = typeof item.seatNo === 'string' ? item.seatNo.trim() : '';
+                const nickname = item.nickname.trim();
+                const fullName = typeof item.fullName === 'string' ? item.fullName.trim() : '';
+                const rowIndex = typeof item.rowIndex === 'number' ? item.rowIndex : undefined;
+                let id = typeof item.id === 'string' && item.id.trim() ? item.id.trim() : '';
+                if (!id) {
+                  const sig = seatNo + '|' + nameKey(nickname) + '|' + nameKey(fullName);
+                  const dupIndex = (sigCounts.get(sig) || 0) + 1;
+                  sigCounts.set(sig, dupIndex);
+                  id = makeRosterStudentId(seatNo, nickname, fullName, dupIndex);
+                }
+                roster.push({
+                  id: id,
+                  seatNo: seatNo,
+                  nickname: nickname,
+                  fullName: fullName,
+                  rowIndex: rowIndex
+                });
+              }
+              rebuildRosterIndex();
+            }
+          }
+        } catch (err) {
+          roster = [];
+          rebuildRosterIndex();
+        }
+
+        // 3. Load session & score records (backward-compatible with legacy records without id)
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
@@ -1491,7 +2541,7 @@
                 classTime: typeof s.classTime === 'string' ? s.classTime : ''
               };
               if (Array.isArray(parsed.records)) {
-                const seen = new Set();
+                const seenIds = new Set();
                 state.records = [];
                 for (let i = 0; i < parsed.records.length; i++) {
                   const r = parsed.records[i];
@@ -1499,12 +2549,30 @@
                   const nick = typeof r.nickname === 'string' ? r.nickname.trim() : '';
                   const score = Number(r.score);
                   if (!nick || !Number.isFinite(score) || score < 0) continue;
-                  const k = nameKey(nick);
-                  if (seen.has(k)) continue;
-                  seen.add(k);
+
+                  let id = typeof r.id === 'string' && r.id.trim() ? r.id.trim() : '';
+                  let seatNo = typeof r.seatNo === 'string' ? r.seatNo.trim() : '';
+                  let fullName = typeof r.fullName === 'string' ? r.fullName.trim() : '';
+
+                  if (!id) {
+                    const exactList = rosterByNickList.get(nameKey(nick)) || [];
+                    if (exactList.length === 1) {
+                      id = exactList[0].id;
+                      seatNo = seatNo || exactList[0].seatNo;
+                      fullName = fullName || exactList[0].fullName;
+                    } else {
+                      id = makeCustomStudentId(nick);
+                    }
+                  }
+
+                  if (seenIds.has(id)) continue;
+                  seenIds.add(id);
+
                   state.records.push({
+                    id: id,
+                    seatNo: seatNo,
                     nickname: nick,
-                    fullName: typeof r.fullName === 'string' ? r.fullName : '',
+                    fullName: fullName,
                     score: score,
                     savedAt: typeof r.savedAt === 'string' ? r.savedAt : ''
                   });
@@ -1517,6 +2585,7 @@
           state.records = [];
         }
 
+        // 4. Load classroom history
         try {
           const rawRooms = localStorage.getItem(CLASSROOMS_KEY);
           if (rawRooms) {
@@ -1531,20 +2600,11 @@
           classroomHistory = [];
         }
 
+        // 5. Load fill-dash preference
         try {
-          const rawRoster = localStorage.getItem(ROSTER_KEY);
-          if (rawRoster) {
-            const parsedRoster = JSON.parse(rawRoster);
-            if (Array.isArray(parsedRoster)) {
-              roster = parsedRoster.filter(function (item) {
-                return item && typeof item.nickname === 'string' && item.nickname.trim() !== '';
-              });
-              rebuildRosterIndex();
-            }
-          }
+          fillDashUnscored = localStorage.getItem(FILL_DASH_KEY) === '1';
         } catch (err) {
-          roster = [];
-          rebuildRosterIndex();
+          fillDashUnscored = false;
         }
       }
 
@@ -1615,7 +2675,7 @@
           statMin.textContent = formatScore(min);
         }
 
-        // Missing students from roster
+        // Missing students tracked individually by unique student id
         if (totalStudents === 0) {
           missingHint.classList.remove('hidden');
           missingContent.classList.add('hidden');
@@ -1623,14 +2683,14 @@
           missingHint.classList.add('hidden');
           missingContent.classList.remove('hidden');
 
-          const existingKeys = new Set();
+          const existingIds = new Set();
           for (let i = 0; i < count; i++) {
-            existingKeys.add(nameKey(state.records[i].nickname));
+            existingIds.add(state.records[i].id);
           }
 
           const missing = [];
           for (let i = 0; i < roster.length; i++) {
-            if (!existingKeys.has(nameKey(roster[i].nickname))) {
+            if (!existingIds.has(roster[i].id)) {
               missing.push(roster[i]);
             }
           }
@@ -1648,9 +2708,19 @@
               const btn = document.createElement('button');
               btn.type = 'button';
               btn.className = 'missing-chip';
-              btn.textContent = stu.nickname;
-              btn.title = stu.fullName ? stu.nickname + ' (' + stu.fullName + ')' : stu.nickname;
-              btn.dataset.nickname = stu.nickname;
+
+              const showExtra = isDuplicateNicknameInRoster(stu.nickname);
+              if (showExtra && stu.seatNo) {
+                btn.textContent = '#' + stu.seatNo + ' ' + stu.nickname;
+              } else if (showExtra && stu.fullName && stu.fullName !== stu.nickname) {
+                const shortName = stu.fullName.split(/\s+/)[0];
+                btn.textContent = stu.nickname + ' (' + shortName + ')';
+              } else {
+                btn.textContent = stu.nickname;
+              }
+
+              btn.title = formatStudentDisplayLabel(stu);
+              btn.dataset.studentId = stu.id;
               frag.appendChild(btn);
             }
             missingList.appendChild(frag);
@@ -1661,7 +2731,9 @@
       function renderTable() {
         const count = state.records.length;
         tableCountBadge.textContent = String(count);
-        btnExportCsv.disabled = count === 0;
+        btnExportCsv.disabled = !csvSheet && count === 0 && !(roster.length > 0 && chkExportAllRoster.checked);
+        btnSaveOverwrite.disabled = !csvSheet || !fileHandle || (count === 0 && !fillDashUnscored);
+        btnCommitNextCol.disabled = !csvSheet || (count === 0 && !fillDashUnscored);
 
         recordsTbody.textContent = '';
 
@@ -1670,7 +2742,7 @@
           tr.className = 'empty-row';
           const td = document.createElement('td');
           td.colSpan = 5;
-          td.textContent = 'ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 1–5 ด้านบนเพื่อเริ่มบันทึก';
+          td.textContent = 'ยังไม่มีข้อมูล พิมพ์ชื่อเล่นแล้วกดคะแนน 0–5 ด้านบนเพื่อเริ่มบันทึก';
           tr.appendChild(td);
           recordsTbody.appendChild(tr);
           return;
@@ -1687,7 +2759,13 @@
 
           const tdName = document.createElement('td');
           tdName.className = 'cell-name';
-          tdName.textContent = rec.nickname;
+          if (rec.seatNo) {
+            const seatSpan = document.createElement('span');
+            seatSpan.className = 'seat-pill';
+            seatSpan.textContent = '#' + rec.seatNo;
+            tdName.appendChild(seatSpan);
+          }
+          tdName.appendChild(document.createTextNode(rec.nickname));
           if (rec.fullName && rec.fullName !== rec.nickname) {
             const sub = document.createElement('span');
             sub.className = 'cell-fullname';
@@ -1714,14 +2792,14 @@
           btnEdit.className = 'btn-secondary btn-sm';
           btnEdit.textContent = 'แก้ไข';
           btnEdit.dataset.action = 'edit';
-          btnEdit.dataset.nickname = rec.nickname;
+          btnEdit.dataset.studentId = rec.id;
 
           const btnDel = document.createElement('button');
           btnDel.type = 'button';
           btnDel.className = 'btn-danger-outline btn-sm';
           btnDel.textContent = 'ลบ';
           btnDel.dataset.action = 'delete';
-          btnDel.dataset.nickname = rec.nickname;
+          btnDel.dataset.studentId = rec.id;
 
           actionGroup.appendChild(btnEdit);
           actionGroup.appendChild(btnDel);
@@ -1762,23 +2840,27 @@
       function submitScore(scoreVal) {
         clearRapidError();
 
-        const target = resolveTargetStudent();
-        if (!target || !target.nickname) {
+        const res = resolveTargetStudent();
+        if (res.status === 'empty') {
           showRapidError('กรุณาพิมพ์ชื่อเล่นนักเรียนก่อนกดคะแนน');
           return;
         }
+        if (res.status === 'ambiguous') {
+          showRapidError('มีนักเรียนชื่อเล่นซ้ำกันในห้อง กรุณาคลิกเลือกนักเรียนจากรายการแนะนำก่อนกดคะแนน');
+          renderSuggestions(res.matches.map(function (stu) {
+            return { student: stu, score: 100 };
+          }));
+          return;
+        }
 
+        const target = res.student;
         if (state.session.classroom.trim()) {
           rememberClassroom(state.session.classroom);
         }
 
-        const nick = target.nickname.trim();
-        const fullName = target.fullName || '';
         const nowTime = getCurrentTimeHMS();
-        const key = nameKey(nick);
-
         const existingIndex = state.records.findIndex(function (r) {
-          return nameKey(r.nickname) === key;
+          return r.id === target.id;
         });
 
         let statusText = '';
@@ -1786,23 +2868,28 @@
           const oldScore = state.records[existingIndex].score;
           state.records.splice(existingIndex, 1);
           state.records.unshift({
-            nickname: nick,
-            fullName: fullName,
+            id: target.id,
+            seatNo: target.seatNo || '',
+            nickname: target.nickname.trim(),
+            fullName: target.fullName || '',
             score: scoreVal,
             savedAt: nowTime
           });
           statusText =
-            'อัปเดตแล้ว: ' + nick + ' = ' + formatScore(scoreVal) +
+            'อัปเดตแล้ว: ' + formatStudentDisplayLabel(target) + ' = ' + formatScore(scoreVal) +
             ' คะแนน (แทนค่าเดิม ' + formatScore(oldScore) + ') เวลา ' + nowTime;
         } else {
           state.records.unshift({
-            nickname: nick,
-            fullName: fullName,
+            id: target.id,
+            seatNo: target.seatNo || '',
+            nickname: target.nickname.trim(),
+            fullName: target.fullName || '',
             score: scoreVal,
             savedAt: nowTime
           });
           statusText =
-            'บันทึกแล้ว: ' + nick + ' = ' + formatScore(scoreVal) + ' คะแนน เวลา ' + nowTime;
+            'บันทึกแล้ว: ' + formatStudentDisplayLabel(target) + ' = ' +
+            formatScore(scoreVal) + ' คะแนน เวลา ' + nowTime;
         }
 
         saveState();
@@ -1850,26 +2937,102 @@
       }
 
       function exportCsv() {
-        if (state.records.length === 0) return;
+        // Mode A: Imported CSV Sheet is active -> download updated CSV preserving all original columns
+        if (csvSheet) {
+          const merged = buildMergedCsvData();
+          if (!merged) return;
+
+          if (state.session.classroom.trim()) {
+            rememberClassroom(state.session.classroom);
+          }
+
+          const csvContent = serializeCsvMatrix(merged.headers, merged.rows);
+          const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+
+          const baseName = (csvSheet.fileName || 'scores.csv').replace(/\.csv$/i, '');
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = baseName + '.csv';
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+
+          rapidStatus.textContent =
+            'ดาวน์โหลดไฟล์ "' + baseName + '.csv" แล้ว (เติมคะแนนลงคอลัมน์ "' + merged.targetHeader + '"' +
+            (merged.dashFilledCount > 0 ? ', เติม "-" ' + merged.dashFilledCount + ' คน' : '') + ')';
+          rapidStatus.classList.add('is-saved');
+          return;
+        }
+
+        // Mode B: No CSV sheet loaded -> standard single-session CSV export
+        const includeAllRoster = roster.length > 0 && (chkExportAllRoster.checked || fillDashUnscored);
+        if (state.records.length === 0 && !includeAllRoster) return;
 
         if (state.session.classroom.trim()) {
           rememberClassroom(state.session.classroom);
         }
 
-        // Sort by roster order if present, otherwise Thai alphabetical
         const rosterOrder = new Map();
         for (let i = 0; i < roster.length; i++) {
-          rosterOrder.set(nameKey(roster[i].nickname), i);
+          rosterOrder.set(roster[i].id, i);
         }
 
-        const sorted = state.records.slice().sort(function (a, b) {
-          const ia = rosterOrder.has(nameKey(a.nickname)) ? rosterOrder.get(nameKey(a.nickname)) : 999999;
-          const ib = rosterOrder.has(nameKey(b.nickname)) ? rosterOrder.get(nameKey(b.nickname)) : 999999;
-          if (ia !== ib) return ia - ib;
-          return a.nickname.localeCompare(b.nickname, 'th');
-        });
+        const recordsById = new Map();
+        for (let i = 0; i < state.records.length; i++) {
+          recordsById.set(state.records[i].id, state.records[i]);
+        }
 
-        const header = ['วันที่', 'คาบ', 'เวลา', 'ห้องเรียน', 'ชื่อเล่น', 'คะแนน', 'เวลาที่บันทึก'];
+        const exportRows = [];
+        if (includeAllRoster) {
+          for (let i = 0; i < roster.length; i++) {
+            const stu = roster[i];
+            const rec = recordsById.get(stu.id);
+            exportRows.push({
+              seatNo: stu.seatNo || '',
+              nickname: stu.nickname,
+              fullName: stu.fullName || '',
+              scoreText: rec ? formatScore(rec.score) : (fillDashUnscored ? '-' : ''),
+              savedAt: rec ? (rec.savedAt || '') : ''
+            });
+          }
+          // Append custom unlisted students after roster
+          for (let i = 0; i < state.records.length; i++) {
+            const rec = state.records[i];
+            if (!rosterOrder.has(rec.id)) {
+              exportRows.push({
+                seatNo: rec.seatNo || '',
+                nickname: rec.nickname,
+                fullName: rec.fullName || '',
+                scoreText: formatScore(rec.score),
+                savedAt: rec.savedAt || ''
+              });
+            }
+          }
+        } else {
+          const sorted = state.records.slice().sort(function (a, b) {
+            const ia = rosterOrder.has(a.id) ? rosterOrder.get(a.id) : 999999;
+            const ib = rosterOrder.has(b.id) ? rosterOrder.get(b.id) : 999999;
+            if (ia !== ib) return ia - ib;
+            return a.nickname.localeCompare(b.nickname, 'th');
+          });
+          for (let i = 0; i < sorted.length; i++) {
+            const rec = sorted[i];
+            exportRows.push({
+              seatNo: rec.seatNo || '',
+              nickname: rec.nickname,
+              fullName: rec.fullName || '',
+              scoreText: formatScore(rec.score),
+              savedAt: rec.savedAt || ''
+            });
+          }
+        }
+
+        const header = ['วันที่', 'คาบ', 'เวลา', 'ห้องเรียน', 'เลขที่', 'ชื่อเล่น', 'ชื่อ-นามสกุล', 'คะแนน', 'เวลาที่บันทึก'];
         const lines = [header.map(escapeCsvField).join(',')];
 
         const dateVal = state.session.date || getTodayLocalISO();
@@ -1877,16 +3040,18 @@
         const timeVal = state.session.classTime || '';
         const roomVal = state.session.classroom || '';
 
-        for (let i = 0; i < sorted.length; i++) {
-          const rec = sorted[i];
+        for (let i = 0; i < exportRows.length; i++) {
+          const item = exportRows[i];
           const row = [
             dateVal,
             periodVal,
             timeVal,
             roomVal,
-            rec.nickname,
-            formatScore(rec.score),
-            rec.savedAt || ''
+            item.seatNo,
+            item.nickname,
+            item.fullName,
+            item.scoreText,
+            item.savedAt
           ];
           lines.push(row.map(escapeCsvField).join(','));
         }
@@ -1910,16 +3075,19 @@
       // ---------- Edit & Delete Dialogs ----------
 
       function updateEditDuplicateWarning() {
+        const origRec = findRecordById(editingOriginalId);
         const val = editNameInput.value.trim();
-        if (!val || nameKey(val) === nameKey(editingOriginalNick)) {
+        if (!val || !origRec || nameKey(val) === nameKey(origRec.nickname)) {
           editWarning.textContent = '';
           editWarning.classList.add('hidden');
           return;
         }
-        const collision = findRecordByNickname(val);
+        const collision = state.records.find(function (r) {
+          return r.id !== editingOriginalId && nameKey(r.nickname) === nameKey(val);
+        });
         if (collision) {
           editWarning.textContent =
-            collision.nickname + ' มีคะแนนเดิมแล้ว (' + formatScore(collision.score) +
+            formatStudentDisplayLabel(collision) + ' มีคะแนนเดิมแล้ว (' + formatScore(collision.score) +
             ' คะแนน) หากบันทึกจะเขียนทับข้อมูลเดิม';
           editWarning.classList.remove('hidden');
         } else {
@@ -1928,11 +3096,11 @@
         }
       }
 
-      function openEditDialog(nickname) {
-        const rec = findRecordByNickname(nickname);
+      function openEditDialog(studentId) {
+        const rec = findRecordById(studentId);
         if (!rec) return;
 
-        editingOriginalNick = rec.nickname;
+        editingOriginalId = rec.id;
         editNameInput.value = rec.nickname;
         editScoreInput.value = formatScore(rec.score);
         editError.textContent = '';
@@ -1960,7 +3128,7 @@
 
         const scoreResult = parseScore(editScoreInput.value);
         if (!scoreResult.ok) {
-          editError.textContent = 'คะแนนต้องเป็นตัวเลข (เช่น 1, 2, 3, 4, 5)';
+          editError.textContent = 'คะแนนต้องเป็นตัวเลข (เช่น 0, 1, 2, 3, 4, 5)';
           editError.classList.remove('hidden');
           editScoreInput.focus();
           return;
@@ -1968,44 +3136,53 @@
 
         const newScore = scoreResult.value;
         const nowTime = getCurrentTimeHMS();
-        const origKey = nameKey(editingOriginalNick);
-        const newKey = nameKey(newNick);
-        const stu = rosterByNick.get(newKey);
-        const newFullName = stu ? stu.fullName : '';
-
         const origIdx = state.records.findIndex(function (r) {
-          return nameKey(r.nickname) === origKey;
+          return r.id === editingOriginalId;
         });
         if (origIdx === -1) {
           dialogEdit.close();
           return;
         }
 
-        if (newKey !== origKey) {
+        const origRec = state.records[origIdx];
+        const nickChanged = nameKey(newNick) !== nameKey(origRec.nickname);
+
+        if (!nickChanged) {
+          state.records[origIdx] = {
+            id: origRec.id,
+            seatNo: origRec.seatNo || '',
+            nickname: newNick,
+            fullName: origRec.fullName || '',
+            score: newScore,
+            savedAt: nowTime
+          };
+        } else {
+          const exactMatches = rosterByNickList.get(nameKey(newNick)) || [];
+          const matchedRoster = exactMatches.length === 1 ? exactMatches[0] : null;
+          const newId = matchedRoster ? matchedRoster.id : makeCustomStudentId(newNick);
+          const newSeatNo = matchedRoster ? matchedRoster.seatNo : '';
+          const newFullName = matchedRoster ? matchedRoster.fullName : '';
+
           const collideIdx = state.records.findIndex(function (r) {
-            return nameKey(r.nickname) === newKey;
+            return r.id === newId && r.id !== editingOriginalId;
           });
           if (collideIdx !== -1) {
             state.records.splice(collideIdx, 1);
           }
+
           const updatedOrigIdx = state.records.findIndex(function (r) {
-            return nameKey(r.nickname) === origKey;
+            return r.id === editingOriginalId;
           });
           if (updatedOrigIdx !== -1) {
             state.records[updatedOrigIdx] = {
+              id: newId,
+              seatNo: newSeatNo,
               nickname: newNick,
               fullName: newFullName,
               score: newScore,
               savedAt: nowTime
             };
           }
-        } else {
-          state.records[origIdx] = {
-            nickname: newNick,
-            fullName: state.records[origIdx].fullName || newFullName,
-            score: newScore,
-            savedAt: nowTime
-          };
         }
 
         saveState();
@@ -2013,35 +3190,36 @@
         rapidStatus.textContent =
           'แก้ไขแล้ว: ' + newNick + ' = ' + formatScore(newScore) + ' คะแนน เวลา ' + nowTime;
         rapidStatus.classList.add('is-saved');
+        editingOriginalId = null;
         dialogEdit.close();
         inputNickname.focus();
       }
 
-      function openDeleteDialog(nickname) {
-        const rec = findRecordByNickname(nickname);
+      function openDeleteDialog(studentId) {
+        const rec = findRecordById(studentId);
         if (!rec) return;
-        pendingDeleteNick = rec.nickname;
+        pendingDeleteId = rec.id;
         dialogDeleteMessage.textContent =
-          'ต้องการลบข้อมูลของ ' + rec.nickname + ' (' + formatScore(rec.score) + ' คะแนน) ใช่หรือไม่?';
+          'ต้องการลบข้อมูลของ ' + formatStudentDisplayLabel(rec) +
+          ' (' + formatScore(rec.score) + ' คะแนน) ใช่หรือไม่?';
         dialogDelete.showModal();
         btnDeleteConfirm.focus();
       }
 
       function confirmDeleteSingle() {
-        if (!pendingDeleteNick) return;
-        const key = nameKey(pendingDeleteNick);
+        if (!pendingDeleteId) return;
         const idx = state.records.findIndex(function (r) {
-          return nameKey(r.nickname) === key;
+          return r.id === pendingDeleteId;
         });
         if (idx !== -1) {
           const removed = state.records[idx];
           state.records.splice(idx, 1);
           saveState();
           renderAll();
-          rapidStatus.textContent = 'ลบข้อมูล ' + removed.nickname + ' แล้ว';
+          rapidStatus.textContent = 'ลบข้อมูล ' + formatStudentDisplayLabel(removed) + ' แล้ว';
           rapidStatus.classList.remove('is-saved');
         }
-        pendingDeleteNick = null;
+        pendingDeleteId = null;
         dialogDelete.close();
         inputNickname.focus();
       }
@@ -2098,16 +3276,31 @@
 
       inputDate.addEventListener('input', function () {
         state.session.date = inputDate.value || getTodayLocalISO();
+        if (csvSheet && !targetColConfig.userEditedHeader) {
+          targetColConfig.newHeader = computeDefaultNewColumnHeader(csvSheet);
+          saveCsvSheet();
+          renderCsvColumnPanel();
+        }
         saveState();
       });
 
       inputDate.addEventListener('change', function () {
         state.session.date = inputDate.value || getTodayLocalISO();
+        if (csvSheet && !targetColConfig.userEditedHeader) {
+          targetColConfig.newHeader = computeDefaultNewColumnHeader(csvSheet);
+          saveCsvSheet();
+          renderCsvColumnPanel();
+        }
         saveState();
       });
 
       inputPeriod.addEventListener('input', function () {
         state.session.period = inputPeriod.value;
+        if (csvSheet && !targetColConfig.userEditedHeader) {
+          targetColConfig.newHeader = computeDefaultNewColumnHeader(csvSheet);
+          saveCsvSheet();
+          renderCsvColumnPanel();
+        }
         saveState();
       });
 
@@ -2122,8 +3315,84 @@
         saveState();
       });
 
-      // Roster Import / Clear Events
-      btnImportRoster.addEventListener('click', function () {
+      chkExportAllRoster.addEventListener('change', function () {
+        renderTable();
+      });
+
+      function setFillDashUnscored(checked) {
+        fillDashUnscored = !!checked;
+        if (fillDashUnscored && roster.length > 0 && !csvSheet) {
+          chkExportAllRoster.checked = true;
+        }
+        saveFillDashOption();
+        syncFillDashCheckboxes();
+        renderCsvColumnPanel();
+        renderTable();
+        if (dialogCsvPreview.open) {
+          renderCsvPreviewDialog();
+        }
+      }
+
+      chkFillDashUnscored.addEventListener('change', function () {
+        setFillDashUnscored(chkFillDashUnscored.checked);
+      });
+
+      chkPreviewFillDash.addEventListener('change', function () {
+        setFillDashUnscored(chkPreviewFillDash.checked);
+      });
+
+      // Roster / CSV Sheet Import & Clear Events
+      function applyImportedCsvText(text, fileName, handle) {
+        try {
+          const parsed = parseCsvSheet(text, fileName);
+          if (!parsed || parsed.rosterItems.length === 0) {
+            showRapidError('ไม่พบข้อมูลรายชื่อในไฟล์ CSV');
+            return;
+          }
+          fileHandle = handle || null;
+          csvSheet = parsed.sheet;
+          roster = parsed.rosterItems;
+          rebuildRosterIndex();
+          saveRoster();
+
+          autoDetectTargetColumn(csvSheet);
+          saveCsvSheet();
+          renderRosterUI();
+
+          clearRapidError();
+          rapidStatus.textContent =
+            'เปิดไฟล์ "' + csvSheet.fileName + '" แล้ว (' + roster.length + ' คน) — ' +
+            targetColConfig.autoDetectReason;
+          rapidStatus.classList.add('is-saved');
+          renderAll();
+          inputNickname.focus();
+        } catch (err) {
+          showRapidError('รูปแบบไฟล์ CSV ไม่ถูกต้อง ไม่สามารถนำเข้าได้');
+        }
+      }
+
+      btnImportRoster.addEventListener('click', async function () {
+        // Use File System Access API on supported top-level secure desktop browsers to enable direct save-in-place
+        if (window.isSecureContext && typeof window.showOpenFilePicker === 'function' && window.self === window.top) {
+          try {
+            const handles = await window.showOpenFilePicker({
+              multiple: false,
+              types: [{
+                description: 'CSV Files',
+                accept: { 'text/csv': ['.csv', '.txt'] }
+              }]
+            });
+            const handle = handles && handles[0];
+            if (!handle) return;
+            const file = await handle.getFile();
+            const text = await file.text();
+            applyImportedCsvText(text, file.name, handle);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            // Fallback seamlessly to standard file input
+          }
+        }
         inputRosterFile.value = '';
         inputRosterFile.click();
       });
@@ -2132,37 +3401,70 @@
         const file = inputRosterFile.files && inputRosterFile.files[0];
         if (!file) return;
         const reader = new FileReader();
+        reader.onerror = function () {
+          showRapidError('ไม่สามารถอ่านไฟล์ CSV ได้ กรุณาลองใหม่อีกครั้ง');
+        };
         reader.onload = function () {
-          const parsed = parseRosterCsv(reader.result);
-          if (parsed.length === 0) {
-            showRapidError('ไม่พบข้อมูลรายชื่อในไฟล์ CSV');
-            return;
-          }
-          roster = parsed;
-          rebuildRosterIndex();
-          saveRoster();
-          renderRosterUI();
-
-          clearRapidError();
-          rapidStatus.textContent = 'นำเข้ารายชื่อนักเรียนเรียบร้อยแล้ว (' + roster.length + ' คน)';
-          rapidStatus.classList.add('is-saved');
-          renderAll();
-          inputNickname.focus();
+          applyImportedCsvText(reader.result, file.name, null);
         };
         reader.readAsText(file, 'UTF-8');
       });
 
       btnClearRoster.addEventListener('click', function () {
         roster = [];
+        csvSheet = null;
+        fileHandle = null;
         rebuildRosterIndex();
         saveRoster();
+        saveCsvSheet();
         selectedStudent = null;
+        chkExportAllRoster.checked = false;
         hideSuggestions();
         renderRosterUI();
         renderAll();
-        rapidStatus.textContent = 'ล้างรายชื่อนักเรียนแล้ว';
+        rapidStatus.textContent = 'ล้างไฟล์ CSV และรายชื่อนักเรียนแล้ว';
         rapidStatus.classList.remove('is-saved');
       });
+
+      // Target Column Selector Events
+      selectTargetColumn.addEventListener('change', function () {
+        if (!csvSheet) return;
+        const val = selectTargetColumn.value;
+        if (val === 'new') {
+          targetColConfig.mode = 'new';
+          targetColConfig.colIndex = -1;
+          if (!targetColConfig.newHeader) {
+            targetColConfig.newHeader = computeDefaultNewColumnHeader(csvSheet);
+          }
+        } else if (val.indexOf('col:') === 0) {
+          targetColConfig.mode = 'existing';
+          targetColConfig.colIndex = parseInt(val.slice(4), 10);
+        }
+        saveCsvSheet();
+        renderCsvColumnPanel();
+      });
+
+      inputNewColHeader.addEventListener('input', function () {
+        targetColConfig.newHeader = inputNewColHeader.value;
+        targetColConfig.userEditedHeader = inputNewColHeader.value.trim() !== '';
+        saveCsvSheet();
+        renderCsvColumnPanel();
+      });
+
+      btnCommitNextCol.addEventListener('click', commitSessionToSheetAndAdvance);
+
+      // CSV Preview & Save Overwrite Events
+      btnPreviewCsv.addEventListener('click', renderCsvPreviewDialog);
+      btnPreviewClose.addEventListener('click', function () {
+        dialogCsvPreview.close();
+      });
+      btnPreviewDownload.addEventListener('click', function () {
+        exportCsv();
+      });
+      btnPreviewOverwrite.addEventListener('click', function () {
+        saveOverwriteCsvFile();
+      });
+      btnSaveOverwrite.addEventListener('click', saveOverwriteCsvFile);
 
       // Rapid-Fire Nickname Input + Autocomplete
       inputNickname.addEventListener('input', function () {
@@ -2219,25 +3521,23 @@
               return;
             }
             updateMatchedAndDuplicateUI();
+            focusScoreButtons();
           }
-          // Focus first score button so user can press 1-5 immediately
-          const firstScoreBtn = scoreButtonsGrid.querySelector('.btn-score-quick');
-          if (firstScoreBtn) firstScoreBtn.focus();
         }
       });
 
-      // Keyboard shortcut 1-5 when focus is on score buttons (or after selecting student)
+      // Keyboard shortcut 0-5 when focus is on score buttons (after clicking suggestion, pressing Enter, or clicking chip)
       scoreButtonsGrid.addEventListener('keydown', function (e) {
-        if (/^[1-5]$/.test(e.key)) {
+        if (/^[0-5]$/.test(e.key)) {
           e.preventDefault();
           submitScore(Number(e.key));
-        } else if (e.key === 'Escape') {
+        } else if (e.key === 'Escape' || e.key === 'Backspace') {
           e.preventDefault();
           inputNickname.focus();
         }
       });
 
-      // Click score button 1-5
+      // Click score button 0-5
       scoreButtonsGrid.addEventListener('click', function (e) {
         const btn = e.target.closest('button[data-score]');
         if (!btn) return;
@@ -2247,7 +3547,7 @@
         }
       });
 
-      // Click suggestion item
+      // Click suggestion item -> select student and focus score buttons for immediate 1-5 shortcut
       nameSuggestions.addEventListener('mousedown', function (e) {
         const li = e.target.closest('.suggestion-item');
         if (!li) return;
@@ -2264,31 +3564,31 @@
         }
       });
 
-      // Click missing student chip -> select student ready for 1-5 tap
+      // Click missing student chip -> select student ready for 1-5 tap or keypress
       missingList.addEventListener('click', function (e) {
         const chip = e.target.closest('.missing-chip');
         if (!chip) return;
-        const nick = chip.dataset.nickname || '';
-        const stu = rosterByNick.get(nameKey(nick)) || { nickname: nick, fullName: '' };
+        const sid = chip.dataset.studentId || '';
+        const stu = rosterById.get(sid);
+        if (!stu) return;
         selectedStudent = stu;
         inputNickname.value = stu.nickname;
         hideSuggestions();
         clearRapidError();
         updateMatchedAndDuplicateUI();
-        const firstScoreBtn = scoreButtonsGrid.querySelector('.btn-score-quick');
-        if (firstScoreBtn) firstScoreBtn.focus();
+        focusScoreButtons();
       });
 
       // Table Edit/Delete delegation
       recordsTbody.addEventListener('click', function (e) {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
-        const nick = btn.dataset.nickname;
-        if (!nick) return;
+        const sid = btn.dataset.studentId;
+        if (!sid) return;
         if (btn.dataset.action === 'edit') {
-          openEditDialog(nick);
+          openEditDialog(sid);
         } else if (btn.dataset.action === 'delete') {
-          openDeleteDialog(nick);
+          openDeleteDialog(sid);
         }
       });
 
@@ -2304,11 +3604,12 @@
 
       formEdit.addEventListener('submit', saveEditDialog);
       btnEditCancel.addEventListener('click', function () {
+        editingOriginalId = null;
         dialogEdit.close();
       });
 
       btnDeleteCancel.addEventListener('click', function () {
-        pendingDeleteNick = null;
+        pendingDeleteId = null;
         dialogDelete.close();
       });
       btnDeleteConfirm.addEventListener('click', confirmDeleteSingle);
